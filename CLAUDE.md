@@ -1,0 +1,127 @@
+# CLAUDE.md – DDD Discovery Workflow (Workflow-Repo)
+
+Dieses Repo enthält den **wiederverwendbaren, KI-unterstützten Workflow für die Vorphase der Softwareentwicklung**: Aus Product Vision und Event Storming entstehen nach Domain-Driven Design **Feature Stories mit BDD-Specs** und eine wachsende **Knowledge DB**.
+
+Es enthält **keine Projekt- oder Kundendaten**. Die liegen in den Projekt-Repos (derzeit `../projects/<name>/`). Der Workflow ist ein **MVP** und wird anhand von Beispielprojekten getestet und verfeinert.
+
+## Struktur
+
+```
+workflow/
+  CLAUDE.md            diese Datei (Kontext und Entscheidungen)
+  VERSION, CHANGELOG.md
+  docs/                Übersichts-Spezifikation (Schritte 1 bis 8, Querschnitt)
+  skills/<skill>/      Skills (SKILL.md + references/ inkl. spec.md, heuristics, templates)
+  project-template/    Gerüst für neue Projekte (CLAUDE.md, knowledge/, workflow-feedback.md)
+  scripts/new-project.ps1   legt ein Projekt an und verlinkt die Skills per Junction
+```
+
+Skills bringen alles mit, was sie zur Laufzeit brauchen (`references/` im eigenen Ordner). Sie verweisen nie auf `docs/`.
+
+## Projekt und Workflow: Trennung und Weiterentwicklung
+
+- Projekte binden die Skills per **Junction** (`<projekt>/.claude/skills` → `workflow/skills`) ein. Keine Kopien.
+- Projektdaten (`knowledge/`, `workflow-feedback.md`) liegen ausschließlich im Projekt.
+- **Verbesserungen aus Projektläufen:** Standard ist, sie in `<projekt>/workflow-feedback.md` zu erfassen und später im Workflow-Repo einzuarbeiten. Direktes Ändern von Skills während eines Laufs nur auf ausdrückliche Anweisung des RE, weil die Änderung alle Projekte betrifft.
+- **Versionierung:** `VERSION` und `CHANGELOG.md` pflegen. Bei Änderungen an Dateistruktur oder Vorlagen einen Migrationshinweis in den Changelog schreiben. Jedes Projekt hält die Workflow-Version fest, mit der es gestartet wurde.
+- **Später:** Sobald der MVP optimiert ist, werden Workflow und Projekte in getrennte Git-Repos überführt. Der Workflow wird dann als Claude-Code-Plugin gebaut.
+
+### Feedback einarbeiten (Ablauf im Workflow-Repo)
+
+1. `workflow-feedback.md` der Projekte lesen, offene Einträge sichten und mit dem RE priorisieren.
+2. Skills, Heuristiken, Vorlagen, Spezifikation anpassen.
+3. `VERSION` erhöhen, `CHANGELOG.md` ergänzen (mit Migrationshinweis, falls nötig).
+4. Einträge in den Projekten als umgesetzt markieren.
+
+## Versionskontrolle
+
+- **Zwei eigene lokale Git-Repos, ohne Remote:** `workflow/` und `projects/<name>/` (je ein `git init`). Beide liegen zusätzlich im (leeren) Home-Repo `C:\Users\roehe`, das sie ignoriert. Ein Remote kann später mit `git remote add` + `git push` ergänzt werden.
+- **Workflow-Repo:** Ein Commit pro sinnvoller Änderung. Zu jeder Version in `VERSION` ein Git-Tag (`v0.1.0`), damit ein Projektlauf mit dem damaligen Workflow-Stand nachvollziehbar bleibt.
+- **Projekt-Repo:** Ein Commit nach jeder vom RE freigegebenen Runde (Knowledge DB als Markdown ist als Diff lesbar). Projekt-Repos ignorieren `.claude/` (Junction und `settings.json` sind maschinenspezifisch und werden von `new-project.ps1` erzeugt).
+- **Commit-Format:** Conventional Commits ohne Beads-ID, solange Beads nicht initialisiert ist (z. B. `docs: Runde 2 Akteure freigegeben`).
+- **Risiko:** `.git`-Ordner in OneDrive können beim Synchronisieren Probleme machen (nicht getestet). Ein Remote-Push sollte bald folgen.
+
+## Rollen
+
+- **Nutzer = Requirements Engineer (RE)** bei adesso. Er begleitet die Workshops, macht das fachliche Design und schrieb bisher User Stories für Entwickler.
+- **Die KI ist Sparringspartner des RE**, nicht Generator. Sie stellt gezielte Rückfragen, schlägt Annahmen vor, strukturiert. **Der RE entscheidet und gibt frei.**
+- Fragen, die nur der Kunde beantworten kann, leitet der RE weiter. Sie landen in `knowledge/open-questions.md` mit Annahme, die Arbeit läuft weiter.
+
+## Ziel
+
+Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, weil KI-Agenten im SWE ganze Features umsetzen können. Eine Feature Story muss deshalb **selbsttragend** sein (Ziel, BC und Sprache, Domänenmodell-Ausschnitt, Szenarien, Schnittstellen, UX-Hinweise, Out of Scope, DoD).
+
+**Scope:** Der Workflow endet bei freigegebenen Feature Stories mit BDD-Specs. Fragen von Architekt und Entwicklern im nachfolgenden SWE-Prozess sowie Rückkopplung aus dem SWE sind **bewusst nicht Teil** des MVP. Die Knowledge DB soll aber so strukturiert sein, dass man sie später anschließen kann.
+
+## Workflow-Schritte (Konzeptbild: grün = Prozess, blau = Artefakt)
+
+| # | Schritt | Beteiligte | Artefakt |
+|---|---|---|---|
+| 1 | Product Vision Workshop | Mensch | Product Vision |
+| 2 | ES Workshop (Big Picture) | Mensch | ES Model |
+| 3 | Analyse, Anreicherung, Verfeinerung (+ Process Modelling) | Mensch + KI | BCs, Prozesse, Interfaces, Daten, Domänenwissen |
+| 4 | Ubiquitous Language | Mensch + KI | Glossar |
+| 5 | Context Mapping | Mensch + KI | Context Map (Landkarte der Knowledge DB) |
+| 6 | Extract Features | Mensch + KI | Feature Description (high level) |
+| 7 | Roadmap / Prio / Planning | Mensch + KI | Roadmap, MVP-Plan, Feature Map |
+| 8 | BDD → ACs | KI (mit RE-Review) | Feature Description (low level, BDD-Specs) |
+
+## Getroffene Entscheidungen
+
+- **Knowledge DB:** Markdown/YAML im Git-Repo, stabile IDs, Frontmatter (`status`, `confidence`, `source`, `links`). Details: `docs/spec-workflow-overview.md`.
+- **Dialogform:** Skills führen interaktiv durch Runden. Zustand liegt in `knowledge/_state/<skill>.yaml`, nicht im Chat. Pause und Fortsetzen sind vorgesehen.
+- **Sprache:** Mix. Fachbegriffe der Domäne auf Deutsch (Kundensprache), Strukturbegriffe englisch (Event, Command, Policy, Aggregate, Bounded Context, Feature, Given/When/Then).
+- **ES-Workshop-Realität:** Vor Ort mit Klebezetteln, **keine Aufzeichnung, kein Transkript**. Der RE überträgt das Ergebnis nach Miro und schreibt direkt nach dem Workshop eine Notiz (`workshop-notes.md`). Hotspots mit Kontext (wer sagt was) sind die wichtigste Quelle für Sprachkonflikte.
+- **Miro-Export:** CSV und PDF sind möglich. draw.io-XML kann der RE ebenfalls liefern (enthält x/y-Koordinaten). Fotos sind wegen aufgerollter Klebezettel schlecht lesbar und nicht Teil des Workflows. **Offen:** Ob der CSV-Export die Sticky-Farbe liefert, wird beim Test geprüft.
+- **Reihenfolge der Events:** Vorschlag Positionsnummern (`#010`) in den Stickies plus Frames. Wird beim Test bewertet.
+- **Sticky-Schema (Vorschlag):** Farbe/Tag = Typ, erste Zeile = Name (Events in Vergangenheitsform), optional `#010`, Hotspots mit Kontext in einem Satz.
+- **Spätere Iteration:** KI schon im Event-Storming-Workshop beteiligen (Live-Rückfragen, Lückenerkennung). Nicht jetzt bauen.
+- **MVP von Schritt 3:** Aus dem Big Picture entsteht das Process Modelling durch Rückfragen der KI an den RE (5 Runden: Verstehen, Akteure/Auslöser, Commands/Policies, Read Models/Daten, Cluster/Grenzen).
+- **Einbindung der Skills:** Junction pro Projekt (nicht global), erzeugt durch `scripts/new-project.ps1`. Plugin erst nach dem MVP.
+
+- **Ordnerstruktur:** `DDD Discovery Workflow/` enthält `workflow/` (Workflow-Repo) und `projects/<name>/` (Projekt-Repos, auch mehrere Beispielprojekte für die Optimierung). Nach der MVP-Optimierung werden beide in getrennte Git-Repos überführt.
+- **Schritte 1 und 2** laufen ohne Skill: Der RE legt Product Vision und Big-Picture-ES (Miro-Übertragung) selbst im Projekt ab (`knowledge/vision/`, `knowledge/eventstorming/`). Format ist frei, `process-modelling` normiert den Eingang im Dialog.
+
+## Bekannte Risiken und technische Hinweise
+
+- Der Ordner liegt in **OneDrive**. Junctions können dort bei der Synchronisierung Probleme machen (nicht getestet). Bei Ärger außerhalb von OneDrive verschieben, spätestens mit dem Umzug in Git-Repos.
+- `new-project.ps1` läuft unter Windows PowerShell 5.1. Textdateien werden als UTF-8 ohne BOM geschrieben. `Get-Content` ohne `-Encoding UTF8` zeigt Umlaute in 5.1 verzerrt an, die Dateien sind aber korrekt.
+- Die Skills über die Junction wurden vom System als Skill erkannt (`process-modelling`, bestätigt aus einer Session in `workflow/` heraus). Ob die Erkennung auch in einer frischen Session direkt im Projektordner klappt, zeigt der erste Testlauf.
+
+## Noch offen (beim Test klären)
+
+- Miro-Export-Format und Sticky-Schema in der Praxis
+- BDD-Format: Gherkin (`.feature`) oder Markdown, und wer die Specs konsumiert
+- Feature-Größenregeln (Schnittkriterium, Warnsignale)
+- Braucht Runde 5 (BC-Grenzen) einen Folge-Workshop mit dem Kunden?
+- Umfang der UX-Inhalte in der Feature Story
+- Eigenes Format für die Product Vision (bisher frei, Skill `vision-synthesis` offen)
+- Git-Remote und Beads-Initialisierung (bewusst zurückgestellt; Repos sind lokal ohne Remote)
+
+## Stand der Umsetzung
+
+| Skill | Schritt | Status |
+|---|---|---|
+| `process-modelling` | 3 | Prototyp in `skills/process-modelling/`, noch nicht getestet |
+| `ubiquitous-language` | 4 | offen |
+| `context-mapping` | 5 | offen |
+| `feature-extraction` | 6 | offen |
+| `bdd-specs` | 8 | offen |
+| `roadmap-planning` | 7 | offen |
+| `vision-synthesis` | 1 | offen |
+| Domain-Critic, Consistency-Checker, Workshop-Facilitator | Querschnitt | offen |
+
+Reihenfolge: Skills werden in der Reihenfolge gebaut, in der sie mit dem Beispielprojekt durchlaufen werden.
+
+## Arbeitsweise
+
+- Neue Skills nach demselben Muster wie `process-modelling`: `SKILL.md` + `references/spec.md`, `heuristics.md`, `templates.md`. Jeder Skill enthält den Abschnitt "Workflow-Feedback".
+- Nichts raten, wenn der Eingang unleserlich ist: nachfragen.
+- Keine Fachlichkeit erfinden. Annahmen mit `confidence: assumed` kennzeichnen.
+- Beads ist hier **nicht initialisiert** (Dolt-Server läuft nicht). Issues nur auf ausdrückliche Bitte des RE.
+- **Commits nur auf ausdrückliche Bitte des RE** (globale Regel). Skills dürfen einen Commit nach einer freigegebenen Runde *vorschlagen*, aber nicht selbst ausführen.
+- Globale Regeln des Nutzers (Git-Safety, Security) gelten weiterhin.
+
+## Nächster Schritt
+
+Erster Testlauf von `process-modelling` im Projekt `../projects/beispielprojekt/` (angelegt mit Workflow-Version 0.1.0). Product Vision und Big-Picture-ES liegen beim RE vor und werden im Projekt abgelegt. Danach `workflow-feedback.md` des Projekts auswerten, Skill einarbeiten (Version erhöhen) und Schritt 4 bauen.

@@ -1,0 +1,206 @@
+# Workflow-Übersicht und Spezifikation der Schritte 1, 2 und 4 bis 8
+
+Status: Entwurf (MVP). Schritt 3 steht in [Spezifikation Schritt 3](../skills/process-modelling/references/spec.md).
+
+## 0. Gemeinsame Prinzipien
+
+- **RE = Sparringspartner und Freigeber.** Die KI schlägt vor, hinterfragt, strukturiert. Der RE gibt frei.
+- **Knowledge DB = Markdown/YAML im Git-Repo.** Stabile IDs, Frontmatter mit `status`, `confidence`, `source`, `links`.
+- **Status:** `draft → reviewed → approved`, zusätzlich `blocked` bei offener Kundenfrage.
+- **Confidence:** `confirmed` (RE/Kunde bestätigt) oder `assumed` (KI-Vorschlag oder Annahme).
+- **Kundenfragen** gehen nach `open-questions.md` (Adressat, Annahme, betroffene Artefakte). Die Arbeit läuft mit Annahme weiter.
+- **Dialog statt Dump:** Skills fragen gezielt (max. 5 bis 7 Fragen pro Durchgang) und liefern einen Default-Vorschlag mit.
+- **Zustand in Dateien**, nicht im Chat (`_state/<skill>.yaml`), damit Pause und Fortsetzen funktionieren.
+- **Sprache:** Mix. Fachbegriffe der Domäne in der Sprache des Kunden (Deutsch), Strukturbegriffe englisch (Event, Command, Policy, Aggregate, Bounded Context, Feature, Given/When/Then).
+- **Traceability:** Vision-Ziel → Feature → Command/Event → Szenario ist über IDs verlinkt.
+- **Querschnitt:** Der Domain-Critic und der Consistency-Checker (siehe Abschnitt 9) können nach jedem Schritt aufgerufen werden.
+
+ID-Präfixe: `VIS` Visionselement, `GOAL` Ziel, `PER` Persona, `EV`, `CMD`, `POL`, `RM`, `ACT`, `PROC`, `BC`, `IF`, `TERM` Glossarbegriff, `SD` Subdomain, `CM` Context-Map-Beziehung, `F` Feature, `REL` Release/MVP-Schnitt, `SC` Szenario, `Q` offene Frage, `HS` Hotspot.
+
+## 1. Product Vision Workshop → Product Vision
+
+**Typ:** Workshop (Mensch), KI nur in Vor- und Nachbereitung.
+
+**Ziel:** Gemeinsames Verständnis von Zielen, Nutzern, Nutzen und Abgrenzung.
+
+**Input:** Kundenbriefing, vorhandene Dokumente.
+**Output:** `vision/vision.md` mit:
+- Vision Statement (Zielgruppe, Bedürfnis, Produkt, Nutzen, Differenzierung)
+- Ziele (`GOAL-xxx`) mit Erfolgsmaß, soweit bekannt
+- Zielgruppen und Personas (`PER-xxx`), grob
+- Scope-Grenzen (was ist ausdrücklich nicht Teil)
+- Annahmen und Risiken
+
+**KI-Rolle (MVP):**
+- Vorbereitung: Fragenkatalog und Workshop-Ablauf aus dem Briefing erzeugen.
+- Nachbereitung: RE-Notizen in die Vision-Struktur bringen, Lücken als Fragen markieren.
+- Optional: Der bestehende Skill `impact-map` kann Ziele, Akteure und Wirkungen strukturieren.
+
+**Gate:** RE gibt frei, Kunde bestätigt die Vision schriftlich (außerhalb des Workflows).
+
+## 2. ES Workshop (Big Picture) → ES-Modell
+
+**Typ:** Workshop (Mensch), vor Ort mit Klebezetteln, danach Übertragung nach Miro durch den RE.
+
+**Output:** `eventstorming/events.md` (aus Miro-CSV oder Eventliste) und `eventstorming/workshop-notes.md`.
+
+**MVP-Ingest:** minimal. Eventliste in beliebiger Form, der Skill aus Schritt 3 normiert im Dialog. Sticky-Schema (Farbe = Typ, `#010` = Position) ist ein Vorschlag und wird beim Test bewertet.
+
+**Später:** KI-Unterstützung im Workshop (Live-Rückfragen, Lückenerkennung).
+
+## 3. Analyse, Anreicherung, Verfeinerung
+
+Siehe [Spezifikation Schritt 3](../skills/process-modelling/references/spec.md). Prototyp: Skill `process-modelling`.
+
+## 4. Definition of Ubiquitous Language → Glossar
+
+**Ziel:** Ein Glossar, das pro Bounded Context gilt und Sprachkonflikte sichtbar macht.
+
+**Input:** Events, Commands, Read Models, Akteure aus Schritt 3, Begriffe aus der Vision.
+
+**Output:** `glossary.md` (aggregiert) und `domain/contexts/<bc>/glossary.md`. Je Begriff (`TERM-xxx`):
+- Begriff (Kundensprache), Definition in einem Satz, Abgrenzung
+- Zugehöriger BC, Synonyme und verbotene Synonyme
+- Englische Entsprechung (für Code), soweit festgelegt
+- Quelle, Status
+
+**Dialog:**
+1. KI extrahiert Begriffskandidaten aus allen Artefakten und gruppiert nach Vorkommen.
+2. KI meldet **Konflikte**: gleicher Begriff mit verschiedenen Bedeutungen (Kandidat für BC-Grenze), verschiedene Begriffe für dasselbe (Synonyme).
+3. RE entscheidet je Konflikt: Begriff pro BC trennen, vereinheitlichen oder an den Kunden geben.
+4. KI schlägt Definitionen vor, RE korrigiert.
+
+**Gate:** Jeder Begriff in Events/Commands/Read Models hat einen Glossareintrag oder eine bewusste Ausnahme. Konflikte sind entschieden oder als `Q` erfasst.
+
+**Rückkopplung:** Neue Konflikte können BC-Grenzen aus Schritt 3 ändern. Betroffene Artefakte gehen auf `draft`.
+
+## 5. Context Mapping → Context Map
+
+**Ziel:** Strategische Sicht auf Bounded Contexts, ihre Beziehungen und die Einordnung der Subdomains.
+
+**Input:** BC-Kandidaten, Interfaces, Glossar.
+
+**Output:**
+- `domain/subdomains.md`: je Subdomain (`SD-xxx`) Einordnung **Core / Supporting / Generic** mit Begründung und Zuordnung zu BCs
+- `context-map.md`: Beziehungen (`CM-xxx`) mit Richtung und Muster, z. B. Customer/Supplier, Conformist, Anti-Corruption Layer, Open Host Service/Published Language, Shared Kernel, Partnership. Dazu ein Diagramm (Mermaid).
+- Aktualisierte `bc.md` je Kontext: Verantwortung, Sprache, Schnittstellen
+
+**Dialog:**
+1. KI schlägt Subdomain-Einordnung vor (Wettbewerbsvorteil? Komplexität? Zukaufbar?). RE korrigiert.
+2. Für jede Schnittstelle fragt die KI: Wer ist upstream? Wer kann ändern? Wie stabil ist das Modell? Gibt es Fremdsysteme?
+3. KI schlägt Muster vor und begründet. RE entscheidet.
+4. Mermaid-Diagramm wird erzeugt.
+
+**Gate:** Jeder BC ist einer Subdomain zugeordnet. Jede Schnittstelle hat ein Beziehungsmuster. Core-Subdomains sind benannt (Input für die Roadmap).
+
+## 6. Extract Features → Feature Description (high level)
+
+**Ziel:** Feature-Schnitt, der für KI-Agenten im SWE umsetzbar ist: **ein Feature = ein zusammenhängender Nutzerwert in einem Bounded Context, eigenständig abnehmbar.**
+
+**Input:** Prozessmodell, Read Models, Context Map, Personas, Ziele.
+
+**Output:** `features/F-xxx.md` (Status `draft`), high level:
+- Titel, Kurzbeschreibung, Nutzer/Persona, Nutzen und Rückbezug auf `GOAL`
+- BC, beteiligte Commands/Events/Read Models (IDs)
+- Abhängigkeiten zu anderen Features und BCs
+- Grobe UX-Hinweise (Screens, Interaktionen)
+- Vorläufige Größen- und Risikoeinschätzung
+- Out of Scope, Annahmen
+
+**Dialog:**
+1. KI schlägt Features pro Prozess und BC vor. Jedes Feature wird gegen den Schnittregeln geprüft (siehe unten).
+2. RE schneidet um: zusammenlegen, teilen, verwerfen.
+3. KI zeigt **Abdeckung**: Welche Events/Commands sind keinem Feature zugeordnet? Welche Ziele haben kein Feature?
+
+**Schnittregeln (Startpunkt):**
+- Ein Feature liegt in genau **einem** BC. Abläufe über mehrere BCs werden zu mehreren Features mit definierten Schnittstellen.
+- Es liefert einen für Persona oder System erkennbaren Nutzen.
+- Es ist unabhängig abnehmbar, auch wenn andere Features fehlen (ggf. mit Stub für Nachbarn).
+- Es ist durch einen KI-Agenten in einem zusammenhängenden Arbeitsgang umsetzbar. Warnsignal: mehr als ca. 3 bis 5 Commands oder mehrere Aggregates mit unabhängigen Invarianten.
+- Zu groß: aufteilen entlang Commands, Rollen oder Varianten (Happy Path vs. Ausnahmen). Zu klein: Features zusammenlegen, die dieselbe Abnahme teilen.
+
+**Gate:** Alle relevanten Commands sind einem Feature zugeordnet oder bewusst ausgeschlossen. Jedes Feature hat BC, Nutzer, Nutzen und Abhängigkeiten.
+
+## 7. Roadmap / Prio / Planning → MVP-Plan und Feature Map
+
+**Ziel:** MVP-Schnitt und Reihenfolge der Features.
+
+**Input:** Features, Subdomain-Einordnung, Vision-Ziele, Abhängigkeiten.
+
+**Output:**
+- `roadmap/mvp.md`: Kriterien, MVP-Features, Begründung, bewusste Auslassungen, Lernziele und Risiken
+- `roadmap/feature-map.md`: Features nach Release (`REL-xxx`), Abhängigkeitsgraph (Mermaid), Reihenfolge
+- Priorität und Release im Feature-Frontmatter
+
+**Dialog:**
+1. RE nennt Kriterien (Wert, Risiko, Aufwand, Lernziel, Abhängigkeit). Die KI schlägt Gewichtung vor.
+2. KI schlägt MVP-Schnitt vor. Prüfregeln: Core-Subdomains zuerst, Abhängigkeiten vollständig im Schnitt, mindestens ein durchgängiger Nutzerfluss (Walking Skeleton).
+3. KI zeigt, was ohne ein Feature im MVP bricht (Abhängigkeitsanalyse).
+4. RE entscheidet. Die Annahmen zur Priorisierung werden festgehalten.
+
+**Hinweis:** Der bestehende Skill `story-map` kann die Reihenfolge als Story Map nach Release-Scheiben darstellen. Für den MVP optional.
+
+**Gate:** MVP ist definiert, Abhängigkeiten sind aufgelöst, jedes Feature hat Release und Priorität. Der RE hat freigegeben und bei Bedarf mit dem Kunden abgestimmt.
+
+## 8. BDD → ACs → Feature Description (low level)
+
+**Ziel:** Selbsttragende Feature Story mit BDD-Specs, die ein KI-Agent im SWE ohne Rückfragen umsetzen kann.
+
+**Input:** Feature (high level), Prozessmodell, Glossar, Context Map, Read Models.
+
+**Output:** `features/F-xxx.md` erweitert um:
+1. **Ziel und Wert** (Rückbezug auf Vision)
+2. **BC und Sprache:** relevante Glossarbegriffe (IDs)
+3. **Domänenmodell-Ausschnitt:** Commands, Events, Policies, Aggregates, Read Models mit Regeln und Invarianten
+4. **BDD-Szenarien** (`SC-xxx`), Format wird beim Test festgelegt (Gherkin oder Markdown)
+5. **Schnittstellen** zu anderen BCs laut Context Map
+6. **UX-Hinweise**
+7. **Out of Scope, offene Annahmen**
+8. **Definition of Done**
+
+**Szenarienableitung (Systematik):**
+- Pro Command: Happy Path, Verletzung je Invariante, Berechtigung, Pflichtfelder
+- Pro Policy: Auslöser, Ergebnis, Fehlerfall
+- Pro Read Model: Inhalt, leerer Zustand, Berechtigung
+- Pro Schnittstelle: Erfolg, Fehler, Nichtverfügbarkeit
+- Szenarien nutzen nur Glossarbegriffe. Keine Implementierungsdetails.
+
+**Dialog:** KI erzeugt Szenarien-Vorschlag, markiert Annahmen. RE reviewt, die KI prüft Abdeckung gegen Commands, Policies und Invarianten.
+
+**Gate (Feature Story ready):**
+- Jede Invariante und jeder Command hat mindestens ein Szenario.
+- Alle Begriffe stammen aus dem Glossar.
+- Keine offenen `Q` mit Status `blocked` für dieses Feature (oder ausdrücklich als Annahme akzeptiert).
+- Der RE hat `approved` gesetzt.
+
+## 9. Querschnittliche Agenten
+
+- **Domain-Critic:** Adversarialer Reviewer. Sucht Widersprüche, Lücken, Sprachkonflikte, versteckte Annahmen, zu große BCs. Gibt Findings mit Verweis auf Artefakt-IDs.
+- **Consistency-Checker:** Prüft Links, IDs, Status und Abdeckung (Event → Feature, Command → Szenario, Begriff → Glossar). Meldet Artefakte, die von `draft`/`blocked` Vorgängern abhängen.
+- **Workshop-Facilitator:** Erzeugt Fragenlisten für den Kunden aus `open-questions.md` und Workshop-Ablaufpläne für Schritt 1 und für Folgetermine.
+
+Im MVP werden diese als Prompt-Vorlagen in den Skills geführt und später zu eigenen Agenten ausgebaut.
+
+## 10. Umsetzungsplan für Skills (MVP)
+
+| Priorität | Skill | Schritt | Status |
+|---|---|---|---|
+| 1 | `process-modelling` | 3 | Prototyp vorhanden |
+| 2 | `ubiquitous-language` | 4 | offen |
+| 3 | `context-mapping` | 5 | offen |
+| 4 | `feature-extraction` | 6 | offen |
+| 5 | `bdd-specs` | 8 | offen |
+| 6 | `roadmap-planning` | 7 | offen |
+| 7 | `vision-synthesis` | 1 | offen |
+| 8 | Domain-Critic, Consistency-Checker | Querschnitt | offen |
+
+Reihenfolge: Wir bauen die Skills in der Reihenfolge, in der wir sie mit dem Beispielprojekt durchlaufen. Schritt 3 ist zuerst fertig, damit der Test beginnen kann.
+
+## 11. Offene Punkte (beim Test klären)
+
+- Miro-Export-Format und Sticky-Schema
+- BDD-Format (Gherkin oder Markdown) und Konsumenten
+- Feature-Größenregeln: Passen die Warnsignale in der Praxis?
+- Braucht Runde 5 (BC-Grenzen) einen Folge-Workshop mit dem Kunden?
+- Wie viel UX gehört in die Feature Story (Skizzen, Wireframes, nur Text)?
+- Wie viel Template-Struktur vertragen die Dateien, bevor sie dem RE zu schwer werden?
