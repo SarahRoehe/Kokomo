@@ -9,7 +9,7 @@ Status: Entwurf (MVP). Schritt 3 steht in [Spezifikation Schritt 3](../skills/pr
 - **Status:** `draft → reviewed → approved`, zusätzlich `blocked` bei offener Kundenfrage.
 - **Confidence:** `confirmed` (RE/Kunde bestätigt) oder `assumed` (KI-Vorschlag oder Annahme).
 - **Kundenfragen** gehen nach `open-questions.md` (Adressat, Annahme, betroffene Artefakte). Die Arbeit läuft mit Annahme weiter.
-- **Dialog statt Dump:** Skills fragen gezielt (max. 5 bis 7 Fragen pro Durchgang) und liefern einen Default-Vorschlag mit.
+- **Dialog statt Dump:** Skills stellen **genau eine Frage pro Nachricht** mit Default-Vorschlag. Rückfragen zu einer Antwort kommen ebenfalls einzeln und sofort (höchstens 2 je Thema, danach Annahme). Die Frageschlange liegt intern in `_state/`, nicht im Chat.
 - **Zustand in Dateien**, nicht im Chat (`_state/<skill>.yaml`), damit Pause und Fortsetzen funktionieren.
 - **Sprache:** Mix. Fachbegriffe der Domäne in der Sprache des Kunden (Deutsch), Strukturbegriffe englisch (Event, Command, Policy, Aggregate, Bounded Context, Feature, Given/When/Then).
 - **Traceability:** Vision-Ziel → Feature → Command/Event → Szenario ist über IDs verlinkt.
@@ -42,9 +42,9 @@ ID-Präfixe: `VIS` Visionselement, `GOAL` Ziel, `PER` Persona, `EV`, `CMD`, `POL
 
 **Typ:** Workshop (Mensch), vor Ort mit Klebezetteln, danach Übertragung nach Miro durch den RE.
 
-**Output:** `eventstorming/events.md` (aus Miro-CSV oder Eventliste) und `eventstorming/workshop-notes.md`.
+**Output:** SVG-Export des Big-Picture-Frames aus Miro in `eventstorming/`. Das Big Picture ist die einzige ES-Quelle und eine grobe Skizze mit Lücken, fehlenden Definitionen und Regelwerken. Workshop-Notizen sind optional.
 
-**MVP-Ingest:** minimal. Eventliste in beliebiger Form, der Skill aus Schritt 3 normiert im Dialog. Sticky-Schema (Farbe = Typ, `#010` = Position) ist ein Vorschlag und wird beim Test bewertet.
+**Ingest:** Nur **SVG** (enthält Sticky-Farbe = Typ, Positionen und Pfeile = Reihenfolge). PDF, CSV und Fotos sind nicht Teil des Workflows. Der Skill aus Schritt 3 wandelt das SVG mit `scripts/svg_to_es.py` in `big-picture.yaml` und prüft die Plausibilität im Dialog.
 
 **Später:** KI-Unterstützung im Workshop (Live-Rückfragen, Lückenerkennung).
 
@@ -198,7 +198,7 @@ Reihenfolge: Wir bauen die Skills in der Reihenfolge, in der wir sie mit dem Bei
 
 ## 11. Offene Punkte (beim Test klären)
 
-- Miro-Export-Format und Sticky-Schema
+- Genauigkeit des SVG-Skripts gegen weitere Boards (Wortumbruch, Bereichszuordnung)
 - BDD-Format (Gherkin oder Markdown) und Konsumenten
 - Feature-Größenregeln: Passen die Warnsignale in der Praxis?
 - Braucht Runde 5 (BC-Grenzen) einen Folge-Workshop mit dem Kunden?

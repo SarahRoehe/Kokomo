@@ -2,6 +2,19 @@
 
 Format: Version, Datum, Änderungen. Bei Änderungen an Dateistruktur oder Vorlagen steht ein **Migrationshinweis** für bestehende Projekte dabei.
 
+## 0.2.0 – 2026-11-20
+
+Aus dem abgebrochenen ersten Testlauf (Feedback Nr. 1 und 2) und Beobachtungen zum Dialog.
+
+- **Dialog:** Genau eine Frage pro Nachricht. Rückfragen zu Antworten einzeln und sofort, höchstens 2 je Thema, danach Annahme plus `Q`. Frageschlange intern in `_state/process-modelling.yaml`, Fortschrittszeile statt Fragenliste, Steuerkommandos (`ok`, `weiter`, `später`, `Kunde fragen`, `zurück`, `pause`, `Stand`). Ersetzt "5 bis 7 Fragen pro Durchgang".
+- **Ausgangslage:** Das Big Picture ist die einzige ES-Quelle und eine grobe Skizze. Process Modelling spezifiziert Lücken, fehlende Definitionen und Regelwerke aus (Runde 1 mit Lückeninventur, Regelcheck in den Heuristiken).
+- **Eingang:** Nur SVG-Export aus Miro (Feedback Nr. 1). PDF, CSV, Fotos entfallen. `workshop-notes.md` entfällt als erwarteter Eingang.
+- **Werkzeug:** `skills/process-modelling/scripts/svg_to_es.py` (Feedback Nr. 2), erzeugt `big-picture.yaml`. IDs jetzt dreistellig (`EV-001`). Liegt im Skill statt in `workflow/scripts/`.
+- **Artefakte:** `domain-knowledge.md` ersetzt durch `rules.md` (RULE) und `definitions.md` (DEF). Neue ID-Präfixe `RULE`, `DEF`.
+- Reihenfolge der Events aus Pfeilen, Positionsnummern (`#010`) verworfen.
+
+**Migrationshinweis:** Projekte aus 0.1.0: `tools/svg_to_es.py` im Projekt löschen (das Skript liegt jetzt im Skill), `domain-knowledge.md` gibt es nicht mehr, stattdessen `rules.md` und `definitions.md`. Vorlage und `new-project.ps1` sind unverändert.
+
 ## 0.1.0 – 2026-11-19
 
 Erster Entwurf, noch nicht in einem Projekt getestet.

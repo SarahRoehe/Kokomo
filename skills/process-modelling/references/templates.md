@@ -17,11 +17,11 @@ links: [BC-002, ACT-001]
 ```markdown
 # Events (Big Picture)
 
-Quelle: Miro-Board vom <Datum>, übertragen durch RE.
+Quelle: `big-picture.yaml` (erzeugt aus dem Miro-SVG-Export vom <Datum>), bereinigt im Dialog.
 
-| ID | Event | Akteur/System | Abschnitt | Pos | Status | Anmerkung |
+| ID | Event | Akteur/System | Abschnitt | Vorgänger → Nachfolger | Status | Anmerkung |
 |---|---|---|---|---|---|---|
-| EV-001 | Bestellung aufgegeben | Kunde | Bestellung | 010 | draft | |
+| EV-001 | Bestellung aufgegeben | Kunde | Bestellung | – → EV-002 | draft | |
 
 ## Hotspots
 
@@ -30,9 +30,9 @@ Quelle: Miro-Board vom <Datum>, übertragen durch RE.
 | HS-001 | Wer entscheidet im Streitfall? | Vertrieb sagt X, Lager sagt Y | EV-012 |
 ```
 
-## eventstorming/workshop-notes.md
+## eventstorming/big-picture.yaml
 
-Freitext des RE direkt nach dem Workshop: Stimmung, Streitpunkte, wer was gesagt hat, Dinge die nicht aufs Board kamen.
+Vom Skript `scripts/svg_to_es.py` aus dem SVG-Export erzeugt (Events, Akteure, Systeme, Daten, Bereiche, Zeilen, `next` aus den Pfeilen). Nicht von Hand ändern, bei Bedarf neu erzeugen.
 
 ## domain/process-model.md
 
@@ -86,10 +86,25 @@ links: [BC-001]
 
 Das Beziehungsmuster der Context Map wird erst in Schritt 5 ergänzt.
 
-## domain/domain-knowledge.md
+## domain/rules.md
 
-| ID | Regel / Fakt | Gilt für (BC/Prozess) | Quelle | Confidence |
-|---|---|---|---|---|
+```markdown
+## RULE-001 Freigabegrenze
+
+- **Auslöser:** CMD-004 Auftrag freigeben
+- **Bedingung:** Auftragswert über Grenzwert
+- **Ergebnis:** Zweite Freigabe durch Teamleiter nötig
+- **Ausnahmen / Konflikte:** Bestandskunden? (Q-001)
+- **Zuständiger:** ACT-003 Teamleiter pflegt die Grenze
+- **Beispiel:** Auftrag über 6.000 EUR geht an den Teamleiter
+- **Quelle / Status / Confidence:** [EV-014, Q-001] / draft / assumed
+```
+
+## domain/definitions.md
+
+| ID | Begriff / Zustand / Datenfeld | Definition | Gilt für (BC/Prozess) | Quelle | Confidence |
+|---|---|---|---|---|---|
+| DEF-001 | aktiv (Vertrag) | Vertrag läuft und ist nicht gekündigt | PROC-002 | RE, Runde 4 | assumed |
 
 ## open-questions.md
 
@@ -107,6 +122,13 @@ rundenstatus:
   1: approved
   2: approved
   3: in_arbeit
+aktuelle_frage:
+  thema: "Freigabegrenze bei Bestandskunden"
+  anlass: CMD-004
+  nachfragen_gestellt: 1      # höchstens 2 je Thema
+frageschlange:                # intern, nach Wirkung sortiert, nicht dem RE zeigen
+  - {thema: "Fehlerfall Zahlung", anlass: EV-020, art: ausnahme}
+  - {thema: "Definition 'aktiv'", anlass: EV-007, art: definition}
 offene_fragen: [Q-004, Q-005]
 fragen_an_kunde: [Q-001, Q-002]
 entscheidungen:

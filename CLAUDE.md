@@ -71,12 +71,14 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 - **Knowledge DB:** Markdown/YAML im Git-Repo, stabile IDs, Frontmatter (`status`, `confidence`, `source`, `links`). Details: `docs/spec-workflow-overview.md`.
 - **Dialogform:** Skills führen interaktiv durch Runden. Zustand liegt in `knowledge/_state/<skill>.yaml`, nicht im Chat. Pause und Fortsetzen sind vorgesehen.
 - **Sprache:** Mix. Fachbegriffe der Domäne auf Deutsch (Kundensprache), Strukturbegriffe englisch (Event, Command, Policy, Aggregate, Bounded Context, Feature, Given/When/Then).
-- **ES-Workshop-Realität:** Vor Ort mit Klebezetteln, **keine Aufzeichnung, kein Transkript**. Der RE überträgt das Ergebnis nach Miro und schreibt direkt nach dem Workshop eine Notiz (`workshop-notes.md`). Hotspots mit Kontext (wer sagt was) sind die wichtigste Quelle für Sprachkonflikte.
-- **Miro-Export:** CSV und PDF sind möglich. draw.io-XML kann der RE ebenfalls liefern (enthält x/y-Koordinaten). Fotos sind wegen aufgerollter Klebezettel schlecht lesbar und nicht Teil des Workflows. **Offen:** Ob der CSV-Export die Sticky-Farbe liefert, wird beim Test geprüft.
-- **Reihenfolge der Events:** Vorschlag Positionsnummern (`#010`) in den Stickies plus Frames. Wird beim Test bewertet.
-- **Sticky-Schema (Vorschlag):** Farbe/Tag = Typ, erste Zeile = Name (Events in Vergangenheitsform), optional `#010`, Hotspots mit Kontext in einem Satz.
+- **ES-Workshop-Realität:** Vor Ort mit Klebezetteln, **keine Aufzeichnung, kein Transkript**. Der RE überträgt das Ergebnis nach Miro. Es gibt **nur das Big Picture** als ES-Quelle (keine Workshop-Notizen erwartet). Es ist eine grobe Skizze mit Lücken, fehlenden Definitionen und Regelwerken, die im Process Modelling ausspezifiziert werden.
+- **Miro-Export (entschieden, v0.2.0):** Ausschließlich **SVG** (Frame exportieren). Es enthält Füllfarbe (Typ), Koordinaten und Pfeile. PDF und CSV liefern das nicht (im Test verglichen), Fotos sind nicht lesbar. Alle drei sind nicht Teil des Workflows.
+- **Reihenfolge der Events:** aus den Pfeilen im SVG (`next`). Positionsnummern (`#010`) sind verworfen.
+- **Sticky-Schema:** Farbe = Typ (orange Event, gelb User, rosa externes System, grün Daten, grau Notiz/Überschrift). Die Legende des Boards wird vom Skript erkannt.
+- **SVG-Werkzeug:** `skills/process-modelling/scripts/svg_to_es.py` (Python, nur Standardbibliothek, Aufruf mit `python -I`). Liegt im Skill statt in `workflow/scripts/`, damit der Skill alles mitbringt. Bekannte Grenzen: Wortumbruch mitten im Wort, Bereichszuordnung per Heuristik.
+- **Dialogform (v0.2.0):** Genau **eine Frage pro Nachricht**. Rückfragen zu Antworten einzeln und sofort, höchstens 2 je Thema, danach Annahme plus `Q`. Frageschlange intern in `_state/`, der RE sieht nur Fortschritt.
 - **Spätere Iteration:** KI schon im Event-Storming-Workshop beteiligen (Live-Rückfragen, Lückenerkennung). Nicht jetzt bauen.
-- **MVP von Schritt 3:** Aus dem Big Picture entsteht das Process Modelling durch Rückfragen der KI an den RE (5 Runden: Verstehen, Akteure/Auslöser, Commands/Policies, Read Models/Daten, Cluster/Grenzen).
+- **MVP von Schritt 3:** Aus dem Big Picture entsteht das Process Modelling durch Rückfragen der KI an den RE (5 Runden: Verstehen und Lückeninventur, Akteure/Auslöser, Commands/Policies/Regelwerke, Read Models/Daten/Definitionen, Cluster/Grenzen). Neue Artefakte `rules.md` und `definitions.md` ersetzen `domain-knowledge.md`.
 - **Einbindung der Skills:** Junction pro Projekt (nicht global), erzeugt durch `scripts/new-project.ps1`. Plugin erst nach dem MVP.
 
 - **Ordnerstruktur:** `DDD Discovery Workflow/` enthält `workflow/` (Workflow-Repo) und `projects/<name>/` (Projekt-Repos, auch mehrere Beispielprojekte für die Optimierung). Nach der MVP-Optimierung werden beide in getrennte Git-Repos überführt.
@@ -90,7 +92,8 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 
 ## Noch offen (beim Test klären)
 
-- Miro-Export-Format und Sticky-Schema in der Praxis
+- Genauigkeit des SVG-Skripts gegen weitere Boards
+- Ist Frage für Frage mit Rückfragen (v0.2.0) für den RE angenehm?
 - BDD-Format: Gherkin (`.feature`) oder Markdown, und wer die Specs konsumiert
 - Feature-Größenregeln (Schnittkriterium, Warnsignale)
 - Braucht Runde 5 (BC-Grenzen) einen Folge-Workshop mit dem Kunden?
@@ -102,7 +105,7 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 
 | Skill | Schritt | Status |
 |---|---|---|
-| `process-modelling` | 3 | Prototyp in `skills/process-modelling/`, noch nicht getestet |
+| `process-modelling` | 3 | v0.2.0 in `skills/process-modelling/`, Testlauf 1 (v0.1.0) abgebrochen, Neustart steht aus |
 | `ubiquitous-language` | 4 | offen |
 | `context-mapping` | 5 | offen |
 | `feature-extraction` | 6 | offen |
@@ -124,4 +127,4 @@ Reihenfolge: Skills werden in der Reihenfolge gebaut, in der sie mit dem Beispie
 
 ## Nächster Schritt
 
-Erster Testlauf von `process-modelling` im Projekt `../projects/beispielprojekt/` (angelegt mit Workflow-Version 0.1.0). Product Vision und Big-Picture-ES liegen beim RE vor und werden im Projekt abgelegt. Danach `workflow-feedback.md` des Projekts auswerten, Skill einarbeiten (Version erhöhen) und Schritt 4 bauen.
+Neustart des Testlaufs von `process-modelling` (v0.2.0) im aufgeräumten Projekt `../projects/beispielprojekt/`. Der RE legt Product Vision (`knowledge/vision/`) und das Big Picture als SVG-Export (`knowledge/eventstorming/`) erneut ab und startet den Skill in einer frischen Session im Projektordner. Danach `workflow-feedback.md` auswerten, Skill einarbeiten (Version erhöhen) und Schritt 4 bauen.
