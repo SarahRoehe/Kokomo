@@ -108,7 +108,7 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 
 | Skill | Schritt | Status |
 |---|---|---|
-| `process-modelling` | 3 | v0.2.0 in `skills/process-modelling/`, Testlauf 1 (v0.1.0) abgebrochen, Neustart steht aus |
+| `process-modelling` | 3 | v0.2.0 in `skills/process-modelling/`, Testlauf 2 im Beispielprojekt abgeschlossen (2026-11-26), Feedback Nr. 5 und 6 offen |
 | `ubiquitous-language` | 4 + Sprachwächter | v0.3.0 in `skills/ubiquitous-language/`, noch nicht getestet |
 | `context-mapping` | 5 | offen |
 | `feature-extraction` | 6 | offen |
@@ -131,4 +131,4 @@ Reihenfolge: Skills werden in der Reihenfolge gebaut, in der sie mit dem Beispie
 
 ## Nächster Schritt
 
-Neustart des Testlaufs von `process-modelling` (v0.2.0) im aufgeräumten Projekt `../projects/beispielprojekt/`. Der RE legt Product Vision (`knowledge/vision/`) und das Big Picture als SVG-Export (`knowledge/eventstorming/`) erneut ab und startet den Skill in einer frischen Session im Projektordner. Danach `workflow-feedback.md` auswerten, Skill einarbeiten (Version erhöhen) und mit `ubiquitous-language` (Schritt 4, bereits als Entwurf vorhanden) weitertesten. Danach Schritt 5 bauen.
+Testlauf von `ubiquitous-language` (v0.3.0, Schritt 4) im Beispielprojekt `../projects/beispielprojekt/`. Schritt 3 ist dort abgeschlossen. Der RE startet den Skill in einer frischen Session im Projektordner. Offen aus dem Lauf von Schritt 3: `workflow-feedback.md` Nr. 5 (Visualisierung am Rundenende) und Nr. 6 (Kontext und Tokenverbrauch über viele Runden), einzuarbeiten nach Schritt 4. Danach Schritt 5 (`context-mapping`) bauen.
