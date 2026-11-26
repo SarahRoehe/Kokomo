@@ -1,6 +1,6 @@
 # Workflow-Übersicht und Spezifikation der Schritte 1, 2 und 4 bis 8
 
-Status: Entwurf (MVP). Schritt 3 steht in [Spezifikation Schritt 3](../skills/process-modelling/references/spec.md), Schritt 4 in [Spezifikation Schritt 4](../skills/ubiquitous-language/references/spec.md).
+Status: Entwurf (MVP). Schritt 3 steht in [Spezifikation Schritt 3](../skills/process-modelling/references/spec.md), Schritt 4 in [Spezifikation Schritt 4](../skills/ubiquitous-language/references/spec.md), Schritt 5 in [Spezifikation Schritt 5](../skills/context-mapping/references/spec.md).
 
 ## 0. Gemeinsame Prinzipien
 
@@ -66,22 +66,16 @@ Siehe [Spezifikation Schritt 4](../skills/ubiquitous-language/references/spec.md
 
 ## 5. Context Mapping → Context Map
 
-**Ziel:** Strategische Sicht auf Bounded Contexts, ihre Beziehungen und die Einordnung der Subdomains.
+Siehe [Spezifikation Schritt 5](../skills/context-mapping/references/spec.md). Skill: `context-mapping` mit 4 Runden.
 
-**Input:** BC-Kandidaten, Interfaces, Glossar.
+- **Runde 1 Kontexte bestätigen:** BC-Kandidaten werden Bounded Contexts, offene Alternativen werden entschieden, Fremdsysteme werden externe Kontexte.
+- **Runde 2 Subdomänen:** Einordnung Core / Supporting / Generic mit Begründung (Differenzierung, Komplexität, als Standard erhältlich), Zuordnung zu den Kontexten.
+- **Runde 3 Beziehungen und Muster:** je Kontextpaar Upstream/Downstream (wessen Modell gilt, nicht wer aufruft) und Muster (Partnership, Shared Kernel, Customer/Supplier, Conformist, Anti-Corruption Layer, Open Host Service, Published Language, Separate Ways). Muster, die von unbekannten Teambeziehungen abhängen, bleiben Annahme.
+- **Runde 4 Verankern:** `context-map.md` (Mermaid-Diagramm plus Beziehungstabelle `CM`), `domain/subdomains.md` (`SD`), eine Datei je Bounded Context in `domain/bounded-contexts/` (löst `bc-candidates.md` ab), Spalte "Beziehung (CM)" in `interfaces.md`.
 
-**Output:**
-- `domain/subdomains.md`: je Subdomain (`SD-xxx`) Einordnung **Core / Supporting / Generic** mit Begründung und Zuordnung zu BCs
-- `context-map.md`: Beziehungen (`CM-xxx`) mit Richtung und Muster, z. B. Customer/Supplier, Conformist, Anti-Corruption Layer, Open Host Service/Published Language, Shared Kernel, Partnership. Dazu ein Diagramm (Mermaid).
-- Aktualisierte `bc.md` je Kontext: Verantwortung, Sprache, Schnittstellen
+**Gate:** Jeder BC ist einer Subdomäne zugeordnet. Jede Schnittstelle hat eine Beziehung mit Muster. Core-Subdomänen sind benannt (Input für die Roadmap). Diagramm und Tabelle stimmen überein, Sprachprüfung ohne offene Befunde.
 
-**Dialog:**
-1. KI schlägt Subdomain-Einordnung vor (Wettbewerbsvorteil? Komplexität? Zukaufbar?). RE korrigiert.
-2. Für jede Schnittstelle fragt die KI: Wer ist upstream? Wer kann ändern? Wie stabil ist das Modell? Gibt es Fremdsysteme?
-3. KI schlägt Muster vor und begründet. RE entscheidet.
-4. Mermaid-Diagramm wird erzeugt.
-
-**Gate:** Jeder BC ist einer Subdomain zugeordnet. Jede Schnittstelle hat ein Beziehungsmuster. Core-Subdomains sind benannt (Input für die Roadmap).
+**Rückkopplung:** Grenzänderungen in Runde 1 setzen betroffene Artefakte aus Schritt 3 auf `draft`. Glossarkontexte werden über die Sprachprüfung angepasst.
 
 ## 6. Extract Features → Feature Description (high level)
 
@@ -178,7 +172,7 @@ Im MVP werden diese als Prompt-Vorlagen in den Skills geführt und später zu ei
 |---|---|---|---|
 | 1 | `process-modelling` | 3 | Prototyp vorhanden |
 | 2 | `ubiquitous-language` | 4 + Sprachwächter | Prototyp vorhanden |
-| 3 | `context-mapping` | 5 | offen |
+| 3 | `context-mapping` | 5 | Prototyp vorhanden |
 | 4 | `feature-extraction` | 6 | offen |
 | 5 | `bdd-specs` | 8 | offen |
 | 6 | `roadmap-planning` | 7 | offen |

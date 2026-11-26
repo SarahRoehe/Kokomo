@@ -2,6 +2,16 @@
 
 Format: Version, Datum, Änderungen. Bei Änderungen an Dateistruktur oder Vorlagen steht ein **Migrationshinweis** für bestehende Projekte dabei.
 
+## 0.4.0 – 2026-11-26
+
+- **Neuer Skill `context-mapping`** (Schritt 5) mit 4 Runden: Kontexte bestätigen (Kandidaten werden Bounded Contexts, Alternativen entschieden, Fremdsysteme als externe Kontexte), Subdomänen (Core/Supporting/Generic mit drei Prüffragen), Beziehungen und Muster (Upstream/Downstream nach Modelleinfluss, nicht nach Aufrufrichtung, Musterkatalog mit Signalen, teamabhängige Muster als Annahme), Verankern (Context Map, Abdeckung, Konsistenz).
+- **Neue Artefakte:** `knowledge/context-map.md` (Mermaid-Diagramm aus der Beziehungstabelle `CM`, externe Kontexte, Teams), `domain/subdomains.md` (`SD`), `domain/bounded-contexts/BC-<nr>-<kurzname>.md` (eine Datei je Bounded Context, löst `bc-candidates.md` ab, ergänzt um Subdomäne, Sprache, Beziehungen) und `_state/context-mapping.yaml`. Neue ID-Präfixe `SD`, `CM`. Externe Kontexte bekommen IDs ab `BC-090`.
+- **`interfaces.md`** bekommt in Schritt 5 die Spalte `Beziehung (CM)`. `bc-candidates.md` enthält danach nur noch Verweise auf die Kontextdateien. Die Übersicht aller Kontexte steht als Tabelle in `context-map.md`.
+- Der Skill enthält den Block "Sprachprüfung" wörtlich (Feedback Nr. 7 aus dem Beispielprojekt, für diesen Skill erledigt).
+- **Übersichtsspezifikation:** Schritt 5 verweist auf die neue Spezifikation.
+
+**Migrationshinweis:** Keine Migration nötig. Projekte, die Schritt 5 beginnen, erhalten die neuen Dateien durch den Skill. Die Skills kommen über die Junction automatisch an.
+
 ## 0.3.0 – 2026-11-26
 
 - **Neuer Skill `ubiquitous-language`** (Schritt 4) mit zwei Modi:

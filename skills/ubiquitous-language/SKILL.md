@@ -104,7 +104,7 @@ Prüfe und melde Abweichungen einzeln:
 - `definitions.md` verweist für Begriffe auf `TERM`.
 - Der RE hat das Glossar freigegeben.
 
-Setze danach in `_state/` `schritt4: abgeschlossen` und `modus: pruefen`. Nenne den Folgeschritt (Context Mapping, Schritt 5) und erkläre in einem Satz, dass du ab jetzt bei jedem Schreiben in die Knowledge DB die Sprache prüfst.
+Setze danach in `_state/` `schritt4: abgeschlossen` und `modus: pruefen`. Nenne den Folgeschritt (Context Mapping, Schritt 5, Skill `context-mapping`) und erkläre in einem Satz, dass du ab jetzt bei jedem Schreiben in die Knowledge DB die Sprache prüfst.
 
 ## Modus B: Prüfen (Sprachwächter)
 
