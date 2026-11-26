@@ -80,6 +80,8 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 - **Spätere Iteration:** KI schon im Event-Storming-Workshop beteiligen (Live-Rückfragen, Lückenerkennung). Nicht jetzt bauen.
 - **MVP von Schritt 3:** Aus dem Big Picture entsteht das Process Modelling durch Rückfragen der KI an den RE (5 Runden: Verstehen und Lückeninventur, Akteure/Auslöser, Commands/Policies/Regelwerke, Read Models/Daten/Definitionen, Cluster/Grenzen). Neue Artefakte `rules.md` und `definitions.md` ersetzen `domain-knowledge.md`.
 - **Einbindung der Skills:** Junction pro Projekt (nicht global), erzeugt durch `scripts/new-project.ps1`. Plugin erst nach dem MVP.
+- **Ubiquitous Language (v0.3.0):** Skill `ubiquitous-language` mit zwei Modi. *Definieren* (Schritt 4, 4 Runden: Ernte, Konflikte, Definitionen, Verankern) und *Prüfen* (Sprachwächter, querschnittlich ab Schritt 4). Ein Glossar `knowledge/glossary.md` mit Kontextfeld statt Dateien je BC, Homonyme als getrennte Einträge. Das Glossar ist führend für Begriffe, `definitions.md` behält nur Datenfelder.
+- **Sprachwächter:** Selbständige Korrektur nur, wenn Vorzugsbegriff im Kontext eindeutig, mindestens `reviewed`, reine Wortersetzung und nicht in geschütztem Bereich (Vision, SVG, Zitate, Kundenantworten, IDs). Sonst Rückfrage. Korrekturen werden protokolliert (`K-<nr>`) und sind umkehrbar. Prüfprotokoll: `skills/ubiquitous-language/references/language-check.md`. Skills dürfen auf diese Datei eines anderen Skills verweisen (alle Skills liegen in derselben Junction).
 
 - **Ordnerstruktur:** `DDD Discovery Workflow/` enthält `workflow/` (Workflow-Repo) und `projects/<name>/` (Projekt-Repos, auch mehrere Beispielprojekte für die Optimierung). Nach der MVP-Optimierung werden beide in getrennte Git-Repos überführt.
 - **Schritte 1 und 2** laufen ohne Skill: Der RE legt Product Vision und Big-Picture-ES (Miro-Übertragung) selbst im Projekt ab (`knowledge/vision/`, `knowledge/eventstorming/`). Format ist frei, `process-modelling` normiert den Eingang im Dialog.
@@ -96,6 +98,7 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 - Ist Frage für Frage mit Rückfragen (v0.2.0) für den RE angenehm?
 - BDD-Format: Gherkin (`.feature`) oder Markdown, und wer die Specs konsumiert
 - Feature-Größenregeln (Schnittkriterium, Warnsignale)
+- Sprachwächter: Korrigiert er zu viel oder zu wenig selbständig? Stören Sprachfragen den Fluss anderer Skills?
 - Braucht Runde 5 (BC-Grenzen) einen Folge-Workshop mit dem Kunden?
 - Umfang der UX-Inhalte in der Feature Story
 - Eigenes Format für die Product Vision (bisher frei, Skill `vision-synthesis` offen)
@@ -106,7 +109,7 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 | Skill | Schritt | Status |
 |---|---|---|
 | `process-modelling` | 3 | v0.2.0 in `skills/process-modelling/`, Testlauf 1 (v0.1.0) abgebrochen, Neustart steht aus |
-| `ubiquitous-language` | 4 | offen |
+| `ubiquitous-language` | 4 + Sprachwächter | v0.3.0 in `skills/ubiquitous-language/`, noch nicht getestet |
 | `context-mapping` | 5 | offen |
 | `feature-extraction` | 6 | offen |
 | `bdd-specs` | 8 | offen |
@@ -119,6 +122,7 @@ Reihenfolge: Skills werden in der Reihenfolge gebaut, in der sie mit dem Beispie
 ## Arbeitsweise
 
 - Neue Skills nach demselben Muster wie `process-modelling`: `SKILL.md` + `references/spec.md`, `heuristics.md`, `templates.md`. Jeder Skill enthält den Abschnitt "Workflow-Feedback".
+- Jeder Skill, der ab Schritt 4 in die Knowledge DB schreibt, übernimmt den Abschnitt **"Sprachprüfung"** wörtlich aus `skills/ubiquitous-language/SKILL.md` (Abschnitt "Einbindung in andere Skills") und ruft sie vor seiner Freigabefrage auf.
 - Nichts raten, wenn der Eingang unleserlich ist: nachfragen.
 - Keine Fachlichkeit erfinden. Annahmen mit `confidence: assumed` kennzeichnen.
 - Beads ist hier **nicht initialisiert** (Dolt-Server läuft nicht). Issues nur auf ausdrückliche Bitte des RE.
@@ -127,4 +131,4 @@ Reihenfolge: Skills werden in der Reihenfolge gebaut, in der sie mit dem Beispie
 
 ## Nächster Schritt
 
-Neustart des Testlaufs von `process-modelling` (v0.2.0) im aufgeräumten Projekt `../projects/beispielprojekt/`. Der RE legt Product Vision (`knowledge/vision/`) und das Big Picture als SVG-Export (`knowledge/eventstorming/`) erneut ab und startet den Skill in einer frischen Session im Projektordner. Danach `workflow-feedback.md` auswerten, Skill einarbeiten (Version erhöhen) und Schritt 4 bauen.
+Neustart des Testlaufs von `process-modelling` (v0.2.0) im aufgeräumten Projekt `../projects/beispielprojekt/`. Der RE legt Product Vision (`knowledge/vision/`) und das Big Picture als SVG-Export (`knowledge/eventstorming/`) erneut ab und startet den Skill in einer frischen Session im Projektordner. Danach `workflow-feedback.md` auswerten, Skill einarbeiten (Version erhöhen) und mit `ubiquitous-language` (Schritt 4, bereits als Entwurf vorhanden) weitertesten. Danach Schritt 5 bauen.

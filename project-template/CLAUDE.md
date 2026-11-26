@@ -13,6 +13,7 @@ Projekt-Repo im **DDD Discovery Workflow**. Hier liegen ausschließlich Projektd
 - Nichts raten, wenn der Eingang unleserlich ist: nachfragen.
 - Fragen an den Kunden: `knowledge/open-questions.md` mit Annahme, Arbeit läuft weiter.
 - Sprache: Fachbegriffe der Domäne auf Deutsch, Strukturbegriffe englisch (Event, Command, Policy, Aggregate, Bounded Context, Feature).
+- Ab Schritt 4 ist `knowledge/glossary.md` verbindlich. Jeder Skill prüft vor dem Schreiben die Sprache (Skill `ubiquitous-language`, Sprachwächter): Eindeutiges wird korrigiert und protokolliert, bei Konflikten wird nachgefragt.
 - Issues und Commits nur auf ausdrückliche Bitte des RE.
 
 ## Workflow-Feedback

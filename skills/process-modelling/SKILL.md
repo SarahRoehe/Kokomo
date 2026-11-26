@@ -93,8 +93,8 @@ Regeln und Definitionen werden **in jeder Runde** ausspezifiziert, sobald sie au
 
 ### 3. Rundenabschluss
 
-1. Fasse den Stand kurz zusammen: was neu, was geändert, was offen. Zeige die geplanten Änderungen an den Artefakten als knappe Übersicht (Details nur auf Wunsch).
-2. Frage **einmal**: Freigeben (`reviewed` oder `approved`) oder korrigieren?
+1. **Sprachprüfung:** Existiert `knowledge/glossary.md`, prüfe den Entwurf vor der Freigabefrage nach `.claude/skills/ubiquitous-language/references/language-check.md` (Modus B des Skills `ubiquitous-language`). Korrekturen gehen in den Entwurf ein, Rückfragen stellst du einzeln, bevor du um Freigabe bittest. (Betrifft Runden, die nach Schritt 4 wiederholt werden.)
+2. Fasse den Stand kurz zusammen: was neu, was geändert, was offen. Zeige die geplanten Änderungen an den Artefakten als knappe Übersicht (Details nur auf Wunsch). Frage **einmal**: Freigeben (`reviewed` oder `approved`) oder korrigieren?
 3. **Erst nach Freigabe** schreibst du in `knowledge/domain/`, `events.md` und `open-questions.md`. Zwischenstände liegen nur in `_state/process-modelling.yaml`.
 4. Nenne die nächste sinnvolle Runde.
 5. Schlage einen **Git-Commit** des Projekts vor (Conventional Commits, z. B. `docs: Runde 2 Akteure freigegeben`). Führe ihn nur auf ausdrückliche Bitte des RE aus.
@@ -112,7 +112,7 @@ Prüfe gegen die Definition of Done und melde Abweichungen (eine Abweichung nach
 - Schnittstellen zwischen BCs sind benannt (Muster der Context Map folgt in Schritt 5).
 - Offene Kundenfragen sind mit Annahme in `open-questions.md`.
 
-Biete danach an, eine **Fragenliste für den Kunden** aus den offenen `Q` zu erzeugen (kurz, ohne DDD-Jargon, mit Kontext je Frage). Nenne den Folgeschritt: Ubiquitous Language (Schritt 4, die `definitions.md` ist dafür Eingang).
+Biete danach an, eine **Fragenliste für den Kunden** aus den offenen `Q` zu erzeugen (kurz, ohne DDD-Jargon, mit Kontext je Frage). Nenne den Folgeschritt: Ubiquitous Language (Schritt 4, Skill `ubiquitous-language`, die `definitions.md` ist dafür Eingang). Ab dann ist `knowledge/glossary.md` führend für Begriffe, `definitions.md` behält nur Datenfelder.
 
 ## Workflow-Feedback
 

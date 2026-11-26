@@ -1,6 +1,6 @@
 # Workflow-Übersicht und Spezifikation der Schritte 1, 2 und 4 bis 8
 
-Status: Entwurf (MVP). Schritt 3 steht in [Spezifikation Schritt 3](../skills/process-modelling/references/spec.md).
+Status: Entwurf (MVP). Schritt 3 steht in [Spezifikation Schritt 3](../skills/process-modelling/references/spec.md), Schritt 4 in [Spezifikation Schritt 4](../skills/ubiquitous-language/references/spec.md).
 
 ## 0. Gemeinsame Prinzipien
 
@@ -14,6 +14,7 @@ Status: Entwurf (MVP). Schritt 3 steht in [Spezifikation Schritt 3](../skills/pr
 - **Sprache:** Mix. Fachbegriffe der Domäne in der Sprache des Kunden (Deutsch), Strukturbegriffe englisch (Event, Command, Policy, Aggregate, Bounded Context, Feature, Given/When/Then).
 - **Traceability:** Vision-Ziel → Feature → Command/Event → Szenario ist über IDs verlinkt.
 - **Querschnitt:** Der Domain-Critic und der Consistency-Checker (siehe Abschnitt 9) können nach jedem Schritt aufgerufen werden.
+- **Sprachprüfung:** Ab Schritt 4 prüft jeder Skill seinen Entwurf vor der Freigabefrage gegen das Glossar (Sprachwächter, Skill `ubiquitous-language`, Modus B). Neue Skills übernehmen dafür den Abschnitt "Sprachprüfung" wörtlich.
 
 ID-Präfixe: `VIS` Visionselement, `GOAL` Ziel, `PER` Persona, `EV`, `CMD`, `POL`, `RM`, `ACT`, `PROC`, `BC`, `IF`, `TERM` Glossarbegriff, `SD` Subdomain, `CM` Context-Map-Beziehung, `F` Feature, `REL` Release/MVP-Schnitt, `SC` Szenario, `Q` offene Frage, `HS` Hotspot.
 
@@ -54,23 +55,12 @@ Siehe [Spezifikation Schritt 3](../skills/process-modelling/references/spec.md).
 
 ## 4. Definition of Ubiquitous Language → Glossar
 
-**Ziel:** Ein Glossar, das pro Bounded Context gilt und Sprachkonflikte sichtbar macht.
+Siehe [Spezifikation Schritt 4](../skills/ubiquitous-language/references/spec.md). Skill: `ubiquitous-language` mit zwei Modi.
 
-**Input:** Events, Commands, Read Models, Akteure aus Schritt 3, Begriffe aus der Vision.
+- **Modus A Definieren (Schritt 4):** Begriffsernte aus Schritt 3 und Vision, Konflikte (Synonyme, Homonyme, unscharfe Begriffe), Definitionen, Code-Namen, Rückschreiben in die Artefakte. Output: `knowledge/glossary.md` (ein Glossar, Kontext je Begriff, Homonyme als getrennte Einträge). Ab dann ist das Glossar führend für Begriffe, `definitions.md` behält nur Datenfelder.
+- **Modus B Sprachwächter (ab Schritt 4, querschnittlich):** Jeder Skill prüft seinen Entwurf vor der Freigabefrage gegen das Glossar (`references/language-check.md`). Eindeutiges (verbotene Synonyme, Schreibvarianten, Umbenennungen) wird selbständig korrigiert und protokolliert, Konflikte und Unsicherheiten führen zu Rückfragen.
 
-**Output:** `glossary.md` (aggregiert) und `domain/contexts/<bc>/glossary.md`. Je Begriff (`TERM-xxx`):
-- Begriff (Kundensprache), Definition in einem Satz, Abgrenzung
-- Zugehöriger BC, Synonyme und verbotene Synonyme
-- Englische Entsprechung (für Code), soweit festgelegt
-- Quelle, Status
-
-**Dialog:**
-1. KI extrahiert Begriffskandidaten aus allen Artefakten und gruppiert nach Vorkommen.
-2. KI meldet **Konflikte**: gleicher Begriff mit verschiedenen Bedeutungen (Kandidat für BC-Grenze), verschiedene Begriffe für dasselbe (Synonyme).
-3. RE entscheidet je Konflikt: Begriff pro BC trennen, vereinheitlichen oder an den Kunden geben.
-4. KI schlägt Definitionen vor, RE korrigiert.
-
-**Gate:** Jeder Begriff in Events/Commands/Read Models hat einen Glossareintrag oder eine bewusste Ausnahme. Konflikte sind entschieden oder als `Q` erfasst.
+**Gate:** Jeder Fachbegriff in Events/Commands/Read Models hat einen Glossareintrag oder eine bewusste Ausnahme. Konflikte sind entschieden oder als `Q` erfasst.
 
 **Rückkopplung:** Neue Konflikte können BC-Grenzen aus Schritt 3 ändern. Betroffene Artefakte gehen auf `draft`.
 
@@ -169,14 +159,15 @@ Siehe [Spezifikation Schritt 3](../skills/process-modelling/references/spec.md).
 
 **Gate (Feature Story ready):**
 - Jede Invariante und jeder Command hat mindestens ein Szenario.
-- Alle Begriffe stammen aus dem Glossar.
+- Alle Begriffe stammen aus dem Glossar (Sprachprüfung ohne offene Befunde).
 - Keine offenen `Q` mit Status `blocked` für dieses Feature (oder ausdrücklich als Annahme akzeptiert).
 - Der RE hat `approved` gesetzt.
 
 ## 9. Querschnittliche Agenten
 
 - **Domain-Critic:** Adversarialer Reviewer. Sucht Widersprüche, Lücken, Sprachkonflikte, versteckte Annahmen, zu große BCs. Gibt Findings mit Verweis auf Artefakt-IDs.
-- **Consistency-Checker:** Prüft Links, IDs, Status und Abdeckung (Event → Feature, Command → Szenario, Begriff → Glossar). Meldet Artefakte, die von `draft`/`blocked` Vorgängern abhängen.
+- **Sprachwächter:** Teil des Skills `ubiquitous-language` (Modus B), bereits umgesetzt. Prüft Begriffe gegen das Glossar, korrigiert Eindeutiges, fragt bei Konflikten.
+- **Consistency-Checker:** Prüft Links, IDs, Status und Abdeckung (Event → Feature, Command → Szenario). Die Sprache prüft der Sprachwächter. Meldet Artefakte, die von `draft`/`blocked` Vorgängern abhängen.
 - **Workshop-Facilitator:** Erzeugt Fragenlisten für den Kunden aus `open-questions.md` und Workshop-Ablaufpläne für Schritt 1 und für Folgetermine.
 
 Im MVP werden diese als Prompt-Vorlagen in den Skills geführt und später zu eigenen Agenten ausgebaut.
@@ -186,7 +177,7 @@ Im MVP werden diese als Prompt-Vorlagen in den Skills geführt und später zu ei
 | Priorität | Skill | Schritt | Status |
 |---|---|---|---|
 | 1 | `process-modelling` | 3 | Prototyp vorhanden |
-| 2 | `ubiquitous-language` | 4 | offen |
+| 2 | `ubiquitous-language` | 4 + Sprachwächter | Prototyp vorhanden |
 | 3 | `context-mapping` | 5 | offen |
 | 4 | `feature-extraction` | 6 | offen |
 | 5 | `bdd-specs` | 8 | offen |

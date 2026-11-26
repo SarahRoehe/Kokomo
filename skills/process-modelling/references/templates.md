@@ -106,6 +106,8 @@ Das Beziehungsmuster der Context Map wird erst in Schritt 5 ergänzt.
 |---|---|---|---|---|---|
 | DEF-001 | aktiv (Vertrag) | Vertrag läuft und ist nicht gekündigt | PROC-002 | RE, Runde 4 | assumed |
 
+Nach Schritt 4 verweisen Begriffe auf das Glossar (`→ TERM-001`), Datenfelder bleiben hier.
+
 ## open-questions.md
 
 ```markdown

@@ -2,6 +2,18 @@
 
 Format: Version, Datum, Änderungen. Bei Änderungen an Dateistruktur oder Vorlagen steht ein **Migrationshinweis** für bestehende Projekte dabei.
 
+## 0.3.0 – 2026-11-26
+
+- **Neuer Skill `ubiquitous-language`** (Schritt 4) mit zwei Modi:
+  - *Definieren:* Begriffsernte aus Schritt 3 und Vision, Runden Ernte, Konflikte (Synonyme, Homonyme, unscharfe Begriffe, Kunden- vs. Projektsprache), Definitionen, Verankern (Code-Namen, Sprachregeln, Rückschreiben in die Artefakte). Sammelvorschläge für risikoarme Punkte mit einer Bestätigungsfrage.
+  - *Prüfen (Sprachwächter):* Prüfprotokoll `references/language-check.md`. Eindeutiges wird selbständig korrigiert und protokolliert (`K-<nr>`, umkehrbar mit `zurück K-<nr>`), Konflikte und Unsicherheiten führen zu Rückfragen. Geschützte Bereiche werden nie geändert.
+- **Neues Artefakt** `knowledge/glossary.md` (ein Glossar mit Kontextfeld, Homonyme als getrennte Einträge) und `_state/ubiquitous-language.yaml`. Das Glossar ist ab Schritt 4 führend für Begriffe, `definitions.md` verweist auf `TERM` und behält nur Datenfelder.
+- **`process-modelling`:** Sprachprüfung vor der Freigabefrage, falls ein Glossar existiert. Folgeschritt nennt den Skill `ubiquitous-language`.
+- **Übersichtsspezifikation:** Schritt 4 verweist auf die neue Spezifikation. Statt `glossary.md` plus Glossar je BC gibt es ein Glossar. Sprachprüfung als gemeinsames Prinzip, Sprachwächter im Querschnitt.
+- **Projektvorlage:** `CLAUDE.md` nennt das Glossar als verbindlich ab Schritt 4.
+
+**Migrationshinweis:** Keine Migration nötig. Bestehende Projekte können in ihre `CLAUDE.md` die Zeile zum Glossar aus der Vorlage übernehmen. Die Skills kommen über die Junction automatisch an.
+
 ## 0.2.0 – 2026-11-20
 
 Aus dem abgebrochenen ersten Testlauf (Feedback Nr. 1 und 2) und Beobachtungen zum Dialog.
