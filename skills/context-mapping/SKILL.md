@@ -118,7 +118,7 @@ Prüfe und melde Abweichungen einzeln:
 - Die Context Map benutzt die Glossarbegriffe (Sprachprüfung ohne offene Befunde).
 - Der RE hat Context Map, Subdomänen und Bounded Contexts freigegeben.
 
-Setze danach in `_state/` `schritt5: abgeschlossen`. Nenne den Folgeschritt: Extract Features (Schritt 6, Skill `feature-extraction`). Die Context Map ist dort Eingang für den Feature-Schnitt (ein Feature liegt in genau einem Bounded Context), die Subdomänen-Einordnung für die Roadmap in Schritt 7.
+Setze danach in `_state/` `schritt5: abgeschlossen`. Nenne den Folgeschritt: Feature Map und Roadmap (Schritte 6 und 7, Skill `feature-map`). Die Context Map ist dort Eingang für den Feature-Schnitt (ein Feature liegt in genau einem Bounded Context), die Subdomänen-Einordnung für die Strategie je Feature und den MVP-Schnitt.
 
 ## Workflow-Feedback
 

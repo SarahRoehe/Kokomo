@@ -2,6 +2,18 @@
 
 Format: Version, Datum, Änderungen. Bei Änderungen an Dateistruktur oder Vorlagen steht ein **Migrationshinweis** für bestehende Projekte dabei.
 
+## 0.5.0 – 2026-11-27
+
+- **Neuer Skill `feature-map`** (Schritte 6 und 7 zusammen, Entscheidung RE) mit 5 Runden: Backbone und Ziele, Features schneiden (Schnittregeln, Abdeckung), Strategie und Ausbaustufen (Strategie aus der Subdomänen-Art, Schnittachsen für Stufen, Größe S/M/L), Releases schneiden (Kriterien, MVP als Walking Skeleton, abhängigkeitsvollständig), Verankern.
+- **Neue Artefakte:** `knowledge/roadmap/roadmap.md` (Ziele, Strategie je Subdomäne, Kriterien, Releases mit Ziel und Lernziel), `knowledge/roadmap/feature-map.md` (Backbone × Releases, Abhängigkeitsgraph als Mermaid, aus den Feature-Dateien erzeugt), `knowledge/features/F-<nr>-<kurzname>/F-<nr>-<kurzname>.md` (ein Ordner je Feature) und `_state/feature-map.yaml`. Neue ID-Formen `F-xxx.n` (Ausbaustufe), `REL-001` = MVP, `REL-999` = später. `GOAL`-IDs entstehen in `roadmap.md`, solange die Vision keine hat.
+- **Entscheidungen:** Die Ausbaustufe ist die Einheit der Feature Story in Schritt 8. Schritt 8 wird ein eigener Skill `feature-story` (Detaillieren plus BDD je Stufe). BDD-Format ist Gherkin, die Ablage ist offen. Die geplanten Skills `feature-extraction`, `roadmap-planning` und `bdd-specs` entfallen.
+- `roadmap/mvp.md` aus der Übersichtsspezifikation entfällt, das MVP ist ein Abschnitt in `roadmap/roadmap.md`.
+- Der Skill enthält den Block "Sprachprüfung" wörtlich.
+- **`context-mapping`:** Folgeschritt nennt `feature-map`.
+- **Übersichtsspezifikation:** Schritte 6 und 7 verweisen auf die neue Spezifikation, Schritt 8 beschreibt die Story je Ausbaustufe, Gherkin und Sorgfalt nach Subdomänen-Art.
+
+**Migrationshinweis:** Keine Migration nötig. Projekte, die Schritt 6 beginnen, erhalten die neuen Dateien durch den Skill. Die Skills kommen über die Junction automatisch an.
+
 ## 0.4.0 – 2026-11-26
 
 - **Neuer Skill `context-mapping`** (Schritt 5) mit 4 Runden: Kontexte bestätigen (Kandidaten werden Bounded Contexts, Alternativen entschieden, Fremdsysteme als externe Kontexte), Subdomänen (Core/Supporting/Generic mit drei Prüffragen), Beziehungen und Muster (Upstream/Downstream nach Modelleinfluss, nicht nach Aufrufrichtung, Musterkatalog mit Signalen, teamabhängige Muster als Annahme), Verankern (Context Map, Abdeckung, Konsistenz).

@@ -1,6 +1,6 @@
-# Workflow-Übersicht und Spezifikation der Schritte 1, 2 und 4 bis 8
+# Workflow-Übersicht und Spezifikation der Schritte 1, 2 und 8
 
-Status: Entwurf (MVP). Schritt 3 steht in [Spezifikation Schritt 3](../skills/process-modelling/references/spec.md), Schritt 4 in [Spezifikation Schritt 4](../skills/ubiquitous-language/references/spec.md), Schritt 5 in [Spezifikation Schritt 5](../skills/context-mapping/references/spec.md).
+Status: Entwurf (MVP). Schritt 3 steht in [Spezifikation Schritt 3](../skills/process-modelling/references/spec.md), Schritt 4 in [Spezifikation Schritt 4](../skills/ubiquitous-language/references/spec.md), Schritt 5 in [Spezifikation Schritt 5](../skills/context-mapping/references/spec.md), Schritte 6 und 7 in [Spezifikation Schritte 6 und 7](../skills/feature-map/references/spec.md).
 
 ## 0. Gemeinsame Prinzipien
 
@@ -16,7 +16,7 @@ Status: Entwurf (MVP). Schritt 3 steht in [Spezifikation Schritt 3](../skills/pr
 - **Querschnitt:** Der Domain-Critic und der Consistency-Checker (siehe Abschnitt 9) können nach jedem Schritt aufgerufen werden.
 - **Sprachprüfung:** Ab Schritt 4 prüft jeder Skill seinen Entwurf vor der Freigabefrage gegen das Glossar (Sprachwächter, Skill `ubiquitous-language`, Modus B). Neue Skills übernehmen dafür den Abschnitt "Sprachprüfung" wörtlich.
 
-ID-Präfixe: `VIS` Visionselement, `GOAL` Ziel, `PER` Persona, `EV`, `CMD`, `POL`, `RM`, `ACT`, `PROC`, `BC`, `IF`, `TERM` Glossarbegriff, `SD` Subdomain, `CM` Context-Map-Beziehung, `F` Feature, `REL` Release/MVP-Schnitt, `SC` Szenario, `Q` offene Frage, `HS` Hotspot.
+ID-Präfixe: `VIS` Visionselement, `GOAL` Ziel, `PER` Persona, `EV`, `CMD`, `POL`, `RM`, `ACT`, `PROC`, `BC`, `IF`, `TERM` Glossarbegriff, `SD` Subdomain, `CM` Context-Map-Beziehung, `F` Feature, `F-xxx.n` Ausbaustufe, `REL` Release (`REL-001` = MVP), `SC` Szenario, `Q` offene Frage, `HS` Hotspot.
 
 ## 1. Product Vision Workshop → Product Vision
 
@@ -77,66 +77,30 @@ Siehe [Spezifikation Schritt 5](../skills/context-mapping/references/spec.md). S
 
 **Rückkopplung:** Grenzänderungen in Runde 1 setzen betroffene Artefakte aus Schritt 3 auf `draft`. Glossarkontexte werden über die Sprachprüfung angepasst.
 
-## 6. Extract Features → Feature Description (high level)
+## 6. Extract Features und 7. Roadmap / Planning → Feature Map und Roadmap
 
-**Ziel:** Feature-Schnitt, der für KI-Agenten im SWE umsetzbar ist: **ein Feature = ein zusammenhängender Nutzerwert in einem Bounded Context, eigenständig abnehmbar.**
+Beide Schritte laufen in einem Skill (`feature-map`, Entscheidung RE 2026-11-27). Vollständige Spezifikation: [Spezifikation Schritte 6 und 7](../skills/feature-map/references/spec.md).
 
-**Input:** Prozessmodell, Read Models, Context Map, Personas, Ziele.
-
-**Output:** `features/F-xxx.md` (Status `draft`), high level:
-- Titel, Kurzbeschreibung, Nutzer/Persona, Nutzen und Rückbezug auf `GOAL`
-- BC, beteiligte Commands/Events/Read Models (IDs)
-- Abhängigkeiten zu anderen Features und BCs
-- Grobe UX-Hinweise (Screens, Interaktionen)
-- Vorläufige Größen- und Risikoeinschätzung
-- Out of Scope, Annahmen
-
-**Dialog:**
-1. KI schlägt Features pro Prozess und BC vor. Jedes Feature wird gegen den Schnittregeln geprüft (siehe unten).
-2. RE schneidet um: zusammenlegen, teilen, verwerfen.
-3. KI zeigt **Abdeckung**: Welche Events/Commands sind keinem Feature zugeordnet? Welche Ziele haben kein Feature?
-
-**Schnittregeln (Startpunkt):**
-- Ein Feature liegt in genau **einem** BC. Abläufe über mehrere BCs werden zu mehreren Features mit definierten Schnittstellen.
-- Es liefert einen für Persona oder System erkennbaren Nutzen.
-- Es ist unabhängig abnehmbar, auch wenn andere Features fehlen (ggf. mit Stub für Nachbarn).
-- Es ist durch einen KI-Agenten in einem zusammenhängenden Arbeitsgang umsetzbar. Warnsignal: mehr als ca. 3 bis 5 Commands oder mehrere Aggregates mit unabhängigen Invarianten.
-- Zu groß: aufteilen entlang Commands, Rollen oder Varianten (Happy Path vs. Ausnahmen). Zu klein: Features zusammenlegen, die dieselbe Abnahme teilen.
-
-**Gate:** Alle relevanten Commands sind einem Feature zugeordnet oder bewusst ausgeschlossen. Jedes Feature hat BC, Nutzer, Nutzen und Abhängigkeiten.
-
-## 7. Roadmap / Prio / Planning → MVP-Plan und Feature Map
-
-**Ziel:** MVP-Schnitt und Reihenfolge der Features.
-
-**Input:** Features, Subdomain-Einordnung, Vision-Ziele, Abhängigkeiten.
-
-**Output:**
-- `roadmap/mvp.md`: Kriterien, MVP-Features, Begründung, bewusste Auslassungen, Lernziele und Risiken
-- `roadmap/feature-map.md`: Features nach Release (`REL-xxx`), Abhängigkeitsgraph (Mermaid), Reihenfolge
-- Priorität und Release im Feature-Frontmatter
-
-**Dialog:**
-1. RE nennt Kriterien (Wert, Risiko, Aufwand, Lernziel, Abhängigkeit). Die KI schlägt Gewichtung vor.
-2. KI schlägt MVP-Schnitt vor. Prüfregeln: Core-Subdomains zuerst, Abhängigkeiten vollständig im Schnitt, mindestens ein durchgängiger Nutzerfluss (Walking Skeleton).
-3. KI zeigt, was ohne ein Feature im MVP bricht (Abhängigkeitsanalyse).
-4. RE entscheidet. Die Annahmen zur Priorisierung werden festgehalten.
-
-**Hinweis:** Der bestehende Skill `story-map` kann die Reihenfolge als Story Map nach Release-Scheiben darstellen. Für den MVP optional.
-
-**Gate:** MVP ist definiert, Abhängigkeiten sind aufgelöst, jedes Feature hat Release und Priorität. Der RE hat freigegeben und bei Bedarf mit dem Kunden abgestimmt.
+**Kurzfassung:**
+- **Features** high level, je ein Nutzerwert in genau einem Bounded Context, mit Strategie aus der Subdomänen-Art: Core selbst bauen und vertiefen, Supporting einfach halten, Generic zukaufen oder integrieren, für frühe Stufen Übergangslösung möglich.
+- **Ausbaustufen** je Feature (`F-001.1`, iterativ) und **Releases** über alle Features (`REL-001` = MVP, inkrementell).
+- **Feature Map** analog zum Story Mapping: Backbone (Prozesse in Nutzerreihenfolge) × Releases. Das MVP ist ein durchgängiger Walking Skeleton mit mindestens einer Core-Stufe.
+- **Die Ausbaustufe ist die Einheit der Feature Story** in Schritt 8. Die Größenregel (ein KI-Agent setzt sie in einem Arbeitsgang um) gilt für die Stufe.
+- Artefakte: `roadmap/roadmap.md`, `roadmap/feature-map.md`, `features/F-<nr>-<kurzname>/F-<nr>-<kurzname>.md` (ein Ordner je Feature).
 
 ## 8. BDD → ACs → Feature Description (low level)
 
-**Ziel:** Selbsttragende Feature Story mit BDD-Specs, die ein KI-Agent im SWE ohne Rückfragen umsetzen kann.
+**Skill:** `feature-story` (offen). Läuft je Release, Ausbaustufe für Ausbaustufe in der Reihenfolge der Feature Map: erst detaillieren, dann Szenarien, dann Gate und Freigabe.
 
-**Input:** Feature (high level), Prozessmodell, Glossar, Context Map, Read Models.
+**Ziel:** Selbsttragende Feature Story mit BDD-Specs **je Ausbaustufe**, die ein KI-Agent im SWE ohne Rückfragen umsetzen kann.
 
-**Output:** `features/F-xxx.md` erweitert um:
+**Input:** Feature und Ausbaustufe aus der Feature Map, Prozessmodell, Glossar, Context Map, Read Models.
+
+**Output:** je Stufe eine Feature Story im Ordner des Features (`features/F-xxx-<kurzname>/`) mit:
 1. **Ziel und Wert** (Rückbezug auf Vision)
 2. **BC und Sprache:** relevante Glossarbegriffe (IDs)
 3. **Domänenmodell-Ausschnitt:** Commands, Events, Policies, Aggregates, Read Models mit Regeln und Invarianten
-4. **BDD-Szenarien** (`SC-xxx`), Format wird beim Test festgelegt (Gherkin oder Markdown)
+4. **BDD-Szenarien** (`SC-xxx`) in **Gherkin** (entschieden 2026-11-27). Ablage als `.feature`-Datei oder als Gherkin-Block in Markdown ist noch offen
 5. **Schnittstellen** zu anderen BCs laut Context Map
 6. **UX-Hinweise**
 7. **Out of Scope, offene Annahmen**
@@ -148,6 +112,7 @@ Siehe [Spezifikation Schritt 5](../skills/context-mapping/references/spec.md). S
 - Pro Read Model: Inhalt, leerer Zustand, Berechtigung
 - Pro Schnittstelle: Erfolg, Fehler, Nichtverfügbarkeit
 - Szenarien nutzen nur Glossarbegriffe. Keine Implementierungsdetails.
+- Sorgfalt nach Subdomänen-Art: Core alle Invarianten und Varianten, Supporting Happy Path und wichtige Regeln, Generic Integrationsszenarien.
 
 **Dialog:** KI erzeugt Szenarien-Vorschlag, markiert Annahmen. RE reviewt, die KI prüft Abdeckung gegen Commands, Policies und Invarianten.
 
@@ -173,19 +138,18 @@ Im MVP werden diese als Prompt-Vorlagen in den Skills geführt und später zu ei
 | 1 | `process-modelling` | 3 | Prototyp vorhanden |
 | 2 | `ubiquitous-language` | 4 + Sprachwächter | Prototyp vorhanden |
 | 3 | `context-mapping` | 5 | Prototyp vorhanden |
-| 4 | `feature-extraction` | 6 | offen |
-| 5 | `bdd-specs` | 8 | offen |
-| 6 | `roadmap-planning` | 7 | offen |
-| 7 | `vision-synthesis` | 1 | offen |
-| 8 | Domain-Critic, Consistency-Checker | Querschnitt | offen |
+| 4 | `feature-map` | 6 + 7 | Prototyp vorhanden |
+| 5 | `feature-story` | 8 | offen |
+| 6 | `vision-synthesis` | 1 | offen |
+| 7 | Domain-Critic, Consistency-Checker | Querschnitt | offen |
 
 Reihenfolge: Wir bauen die Skills in der Reihenfolge, in der wir sie mit dem Beispielprojekt durchlaufen. Schritt 3 ist zuerst fertig, damit der Test beginnen kann.
 
 ## 11. Offene Punkte (beim Test klären)
 
 - Genauigkeit des SVG-Skripts gegen weitere Boards (Wortumbruch, Bereichszuordnung)
-- BDD-Format (Gherkin oder Markdown) und Konsumenten
-- Feature-Größenregeln: Passen die Warnsignale in der Praxis?
+- Ablage der Gherkin-Szenarien (`.feature` oder Markdown) und Konsumenten
+- Größenregeln für Ausbaustufen: Passen die Warnsignale in der Praxis?
 - Braucht Runde 5 (BC-Grenzen) einen Folge-Workshop mit dem Kunden?
 - Wie viel UX gehört in die Feature Story (Skizzen, Wireframes, nur Text)?
 - Wie viel Template-Struktur vertragen die Dateien, bevor sie dem RE zu schwer werden?

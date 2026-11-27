@@ -83,6 +83,10 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 - **Ubiquitous Language (v0.3.0):** Skill `ubiquitous-language` mit zwei Modi. *Definieren* (Schritt 4, 4 Runden: Ernte, Konflikte, Definitionen, Verankern) und *Prüfen* (Sprachwächter, querschnittlich ab Schritt 4). Ein Glossar `knowledge/glossary.md` mit Kontextfeld statt Dateien je BC, Homonyme als getrennte Einträge. Das Glossar ist führend für Begriffe, `definitions.md` behält nur Datenfelder.
 - **Sprachwächter:** Selbständige Korrektur nur, wenn Vorzugsbegriff im Kontext eindeutig, mindestens `reviewed`, reine Wortersetzung und nicht in geschütztem Bereich (Vision, SVG, Zitate, Kundenantworten, IDs). Sonst Rückfrage. Korrekturen werden protokolliert (`K-<nr>`) und sind umkehrbar. Prüfprotokoll: `skills/ubiquitous-language/references/language-check.md`. Skills dürfen auf diese Datei eines anderen Skills verweisen (alle Skills liegen in derselben Junction).
 - **Context Mapping (v0.4.0):** Skill `context-mapping`, 4 Runden (Kontexte bestätigen, Subdomänen, Beziehungen und Muster, Verankern). **Eine Datei je Bounded Context** (`domain/bounded-contexts/BC-<nr>-<kurzname>.md`, Entscheidung RE) löst `bc-candidates.md` ab. Anders als beim Glossar, weil die Grenzen ab Schritt 5 bestätigt sind und Features und Feature Stories auf einen Kontext verweisen. Verweise über die ID, Übersicht als Tabelle in `context-map.md`. `context-map.md` liegt auf oberster Ebene, die Beziehungstabelle (`CM`) ist führend, das Mermaid-Diagramm wird daraus erzeugt. Upstream = wessen Modell gilt, nicht wer aufruft. Teamabhängige Muster bleiben `assumed`, solange die Organisation unbekannt ist. Externe Kontexte ab `BC-090`.
+- **Feature Map und Roadmap (v0.5.0):** Schritte 6 und 7 in **einem** Skill `feature-map` (Entscheidung RE), weil Features finden und in Stufen und Releases schneiden in einer Feature Map zusammengehören. 5 Runden (Backbone und Ziele, Features schneiden, Strategie und Ausbaustufen, Releases schneiden, Verankern). Agil: Features wachsen in **Ausbaustufen** (`F-001.1`, iterativ), Releases sind Scheiben über alle Features (`REL-001` = MVP als Walking Skeleton, inkrementell). Feature Map = Backbone (Prozesse in Nutzerreihenfolge) × Releases. Strategie aus der Subdomänen-Art: Core eigen und tief, Supporting eigen einfach, Generic Standardlösung, Übergangslösung für frühe Stufen. Ein Ordner je Feature (`features/F-<nr>-<kurzname>/`), damit Schritt 8 die Stories daneben ablegen kann. Feature-Dateien sind führend, Map und Graph werden erzeugt. Ziele bekommen `GOAL`-IDs in `roadmap/roadmap.md`, solange die Vision keine hat.
+- **Einheit der Feature Story (entschieden):** die **Ausbaustufe**, nicht das ganze Feature. Die Größenregel gilt für die Stufe.
+- **Schritt 8 als eigener Skill `feature-story`:** je Release, Stufe für Stufe: detaillieren, Gherkin-Szenarien, Gate. Detaillieren und BDD gehören zusammen, weil Szenarien Lücken im Detail aufdecken.
+- **BDD-Format:** **Gherkin** (entschieden). Ablage (`.feature` oder Markdown) offen, wird mit dem Bau von `feature-story` entschieden.
 - **Ordnerstruktur:** `DDD Discovery Workflow/` enthält `workflow/` (Workflow-Repo) und `projects/<name>/` (Projekt-Repos, auch mehrere Beispielprojekte für die Optimierung). Nach der MVP-Optimierung werden beide in getrennte Git-Repos überführt.
 - **Schritte 1 und 2** laufen ohne Skill: Der RE legt Product Vision und Big-Picture-ES (Miro-Übertragung) selbst im Projekt ab (`knowledge/vision/`, `knowledge/eventstorming/`). Format ist frei, `process-modelling` normiert den Eingang im Dialog.
 
@@ -96,8 +100,8 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 
 - Genauigkeit des SVG-Skripts gegen weitere Boards
 - Ist Frage für Frage mit Rückfragen (v0.2.0) für den RE angenehm?
-- BDD-Format: Gherkin (`.feature`) oder Markdown, und wer die Specs konsumiert
-- Feature-Größenregeln (Schnittkriterium, Warnsignale)
+- Ablage der Gherkin-Szenarien: `.feature`-Datei oder Gherkin-Block in Markdown, und wer die Specs konsumiert
+- Größenregeln für Ausbaustufen (Schnittachsen, Warnsignale)
 - Sprachwächter: Korrigiert er zu viel oder zu wenig selbständig? Stören Sprachfragen den Fluss anderer Skills?
 - Braucht Runde 5 (BC-Grenzen) einen Folge-Workshop mit dem Kunden?
 - Umfang der UX-Inhalte in der Feature Story
@@ -111,9 +115,8 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 | `process-modelling` | 3 | v0.2.0 in `skills/process-modelling/`, Testlauf 2 im Beispielprojekt abgeschlossen (2026-11-26), Feedback Nr. 5 und 6 offen |
 | `ubiquitous-language` | 4 + Sprachwächter | v0.3.0 in `skills/ubiquitous-language/`, Modus A im Beispielprojekt durchlaufen (2026-11-26), Modus B als Sprachwächter noch nicht getestet |
 | `context-mapping` | 5 | v0.4.0 in `skills/context-mapping/`, noch nicht getestet |
-| `feature-extraction` | 6 | offen |
-| `bdd-specs` | 8 | offen |
-| `roadmap-planning` | 7 | offen |
+| `feature-map` | 6 + 7 | v0.5.0 in `skills/feature-map/`, noch nicht getestet |
+| `feature-story` | 8 | offen (Detaillierung und Gherkin-Szenarien je Ausbaustufe) |
 | `vision-synthesis` | 1 | offen |
 | Domain-Critic, Consistency-Checker, Workshop-Facilitator | Querschnitt | offen |
 
@@ -131,4 +134,4 @@ Reihenfolge: Skills werden in der Reihenfolge gebaut, in der sie mit dem Beispie
 
 ## Nächster Schritt
 
-Testlauf von `context-mapping` (v0.4.0, Schritt 5) im Beispielprojekt `../projects/beispielprojekt/`. Schritt 3 und 4 sind dort abgeschlossen. Der RE startet den Skill in einer frischen Session im Projektordner. Dabei läuft erstmals der Sprachwächter (Modus B) aus einem anderen Skill heraus. Offen im Beispielprojekt: `workflow-feedback.md` Nr. 5 (Visualisierung am Rundenende), Nr. 6 (Kontext und Tokenverbrauch über viele Runden) und Nr. 7 (Absicherung des Blocks "Sprachprüfung" in neuen Skills, für `context-mapping` umgesetzt). Danach Schritt 6 (`feature-extraction`) bauen.
+Testlauf von `context-mapping` (v0.4.0, Schritt 5) im Beispielprojekt `../projects/beispielprojekt/`. Schritt 3 und 4 sind dort abgeschlossen. Der RE startet den Skill in einer frischen Session im Projektordner. Dabei läuft erstmals der Sprachwächter (Modus B) aus einem anderen Skill heraus. Offen im Beispielprojekt: `workflow-feedback.md` Nr. 5 (Visualisierung am Rundenende), Nr. 6 (Kontext und Tokenverbrauch über viele Runden) und Nr. 7 (Absicherung des Blocks "Sprachprüfung" in neuen Skills, für `context-mapping` umgesetzt). Danach Testlauf von `feature-map` (v0.5.0, Schritte 6 und 7). Erst danach `feature-story` (Schritt 8) bauen und dabei die Ablage der Gherkin-Szenarien entscheiden.
