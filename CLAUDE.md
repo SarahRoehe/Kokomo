@@ -114,7 +114,7 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 |---|---|---|
 | `process-modelling` | 3 | v0.2.0 in `skills/process-modelling/`, Testlauf 2 im Beispielprojekt abgeschlossen (2026-11-26), Feedback Nr. 5 und 6 offen |
 | `ubiquitous-language` | 4 + Sprachwächter | v0.3.0 in `skills/ubiquitous-language/`, Modus A im Beispielprojekt durchlaufen (2026-11-26), Modus B als Sprachwächter noch nicht getestet |
-| `context-mapping` | 5 | v0.4.0 in `skills/context-mapping/`, noch nicht getestet |
+| `context-mapping` | 5 | v0.4.0 in `skills/context-mapping/`, Testlauf im Beispielprojekt abgeschlossen (2026-11-27): 4 interne BCs plus BC-090 extern, 4 Subdomänen (2 Core), 5 Beziehungen. Kein neues Workflow-Feedback |
 | `feature-map` | 6 + 7 | v0.5.0 in `skills/feature-map/`, noch nicht getestet |
 | `feature-story` | 8 | offen (Detaillierung und Gherkin-Szenarien je Ausbaustufe) |
 | `vision-synthesis` | 1 | offen |
@@ -134,4 +134,4 @@ Reihenfolge: Skills werden in der Reihenfolge gebaut, in der sie mit dem Beispie
 
 ## Nächster Schritt
 
-Testlauf von `context-mapping` (v0.4.0, Schritt 5) im Beispielprojekt `../projects/beispielprojekt/`. Schritt 3 und 4 sind dort abgeschlossen. Der RE startet den Skill in einer frischen Session im Projektordner. Dabei läuft erstmals der Sprachwächter (Modus B) aus einem anderen Skill heraus. Offen im Beispielprojekt: `workflow-feedback.md` Nr. 5 (Visualisierung am Rundenende), Nr. 6 (Kontext und Tokenverbrauch über viele Runden) und Nr. 7 (Absicherung des Blocks "Sprachprüfung" in neuen Skills, für `context-mapping` umgesetzt). Danach Testlauf von `feature-map` (v0.5.0, Schritte 6 und 7). Erst danach `feature-story` (Schritt 8) bauen und dabei die Ablage der Gherkin-Szenarien entscheiden.
+Testlauf von `feature-map` (v0.5.0, Schritte 6 und 7) im Beispielprojekt `../projects/beispielprojekt/`. Schritt 3 bis 5 sind dort abgeschlossen (Context Map seit 2026-11-27). Der RE startet den Skill in einer frischen Session im Projektordner. Erste Prüfpunkte: Trägt das Backbone aus Prozessen, passen Schnittachsen und Größenregeln für Ausbaustufen, ist die Feature Map als Tabelle lesbar. Offen im Beispielprojekt: `workflow-feedback.md` Nr. 5 (Visualisierung am Rundenende), Nr. 6 (Kontext und Tokenverbrauch über viele Runden), Nr. 7 (Absicherung des Blocks "Sprachprüfung", für `context-mapping` und `feature-map` umgesetzt). Danach `feature-story` (Schritt 8) bauen und dabei die Ablage der Gherkin-Szenarien entscheiden.
