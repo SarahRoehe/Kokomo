@@ -49,7 +49,7 @@ Je Feature-Kandidat festhalten: Prozess(e), Kontext, Art, Commands/Policies, Reg
 
 ### Strategie aus der Subdomänen-Art
 
-| Art | Strategie (Default) | Stufen | Sorgfalt in Schritt 8 |
+| Art | Strategie (Default) | Stufen | Sorgfalt in der Spezifikation |
 |---|---|---|---|
 | Core | eigen: selbst bauen, sorgfältig modellieren | meist 2 bis 4, Stufe 1 früh ins MVP | hoch: alle Invarianten und Varianten |
 | Supporting | eigen einfach: selbst bauen, bewusst schlicht | 1 bis 2 | mittel: Happy Path, wichtige Regeln |

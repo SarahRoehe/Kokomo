@@ -15,9 +15,9 @@ Aus Prozessmodell, Context Map und Vision entsteht im Dialog eine **agile Produk
 
 Begründung: KI-Agenten im SWE setzen ganze Features um. Damit sie früh lauffähige Software liefern, braucht es einen Schnitt, der schmal und durchgängig beginnt und dann in die Tiefe wächst. Die DDD-Einordnung (Core, Supporting, Generic) steuert, wo eigene Entwicklung lohnt und wo zugekauft oder vereinfacht wird.
 
-**Entscheidung (RE, 2026-11-27): Schritte 6 und 7 in einem Skill.** Features finden und in Stufen und Releases schneiden gehören in einer Feature Map zusammen. Getrennte Skills würden die Map zweimal bauen und den Schnitt des ersten Skills im zweiten wieder aufbrechen. Schritt 8 bleibt ein eigener Skill (`feature-story`), weil er pro Release und Stufe in die Tiefe geht und einen anderen Rhythmus hat.
+**Entscheidung (RE, 2026-11-27): Schritte 6 und 7 in einem Skill.** Features finden und in Stufen und Releases schneiden gehören in einer Feature Map zusammen. Getrennte Skills würden die Map zweimal bauen und den Schnitt des ersten Skills im zweiten wieder aufbrechen. Die Spezifikation (Feature Stories mit BDD-Specs) ist ein eigener Workflowabschnitt mit eigenem Skill (`feature-story`), weil sie pro Release und Stufe in die Tiefe geht und einen anderen Rhythmus hat (Entscheidung RE, 2026-11-29, Feedback Nr. 11).
 
-**Entscheidung (RE, 2026-11-27): Die Ausbaustufe ist die Einheit der Feature Story.** Schritt 8 erzeugt je Ausbaustufe eine Feature Story mit BDD-Specs. Die Größenregel ("ein KI-Agent setzt es in einem Arbeitsgang um") gilt für die Stufe.
+**Entscheidung (RE, 2026-11-27): Die Ausbaustufe ist die Einheit der Feature Story.** Der Spezifikationsabschnitt erzeugt je Ausbaustufe eine Feature Story mit BDD-Specs. Die Größenregel ("ein KI-Agent setzt es in einem Arbeitsgang um") gilt für die Stufe.
 
 ## 2. Scope MVP
 
@@ -31,7 +31,7 @@ In Scope:
 - Neuplanung (Wiedereinstieg in Runde 3 oder 4), Pause/Fortsetzen, Sprachprüfung vor jeder Freigabe
 
 Nicht in Scope (spätere Iterationen):
-- Feature Stories, BDD-Szenarien, DoD je Stufe (Schritt 8)
+- Feature Stories, BDD-Szenarien, DoD je Stufe (eigener Spezifikationsabschnitt, Skill `feature-story`)
 - Aufwandsschätzung in Tagen, Kapazitätsplanung, Termine, Sprints
 - Bewertungsverfahren mit Zahlen (WSJF, Kano, Scoring-Matrix), solange der RE sie nicht verlangt
 - Technische Architektur, Make-or-Buy-Bewertung von Produkten (nur Vorschlag und Kundenfrage)
@@ -47,12 +47,14 @@ knowledge/
   features/
     F-001-<kurzname>/
       F-001-<kurzname>.md       Feature high level mit Ausbaustufen
-      (Schritt 8: je Stufe die Feature Story und die Gherkin-Szenarien)
+      (Spezifikation: je Stufe eine Datei F-001.1-<stufenname>.md mit Story und Gherkin-Szenarien)
   open-questions.md
   _state/feature-map.yaml       Dialogzustand
 ```
 
-**Entscheidung: ein Ordner je Feature.** Schritt 8 legt je Ausbaustufe eine Feature Story und Gherkin-Szenarien neben die Feature-Datei. Ob die Szenarien als `.feature`-Datei oder als Gherkin-Block in Markdown abgelegt werden, ist noch offen und wird mit Schritt 8 entschieden. Der Ordner trägt beide Varianten.
+**Entscheidung: ein Ordner je Feature.** Der Spezifikationsabschnitt legt je Ausbaustufe eine Story-Datei (Markdown mit Gherkin-Blöcken, Entscheidung RE 2026-11-29) neben die Feature-Datei.
+
+**Schnittstelle zum Spezifikationsabschnitt:** Eingang sind `roadmap/feature-map.md` und `features/F-*/F-*.md` mit den Stufen (Release, Reihenfolge, Umfang, Abhängigkeiten). Die Ausbaustufe bleibt die Einheit.
 
 **Führung:** Die Feature-Dateien sind führend für Inhalt, Strategie, Stufen, Abhängigkeiten und Release je Stufe. `feature-map.md` und der Abhängigkeitsgraph werden daraus erzeugt und nie von Hand gepflegt. `roadmap.md` ist führend für Ziele, Kriterien und Release-Definitionen (Ziel, Lernziel).
 
@@ -116,7 +118,7 @@ Zusätzlich: **Jeder Schnitt- und Release-Vorschlag wird begründet** (ein Satz)
 
 **Rückwirkung auf Schritt 3 bis 5:** Fehlt beim Schneiden ein Command, eine Regel oder ein Read Model, oder passt ein Feature in keinen Kontext, ist das ein Befund für den jeweiligen Schritt. Die KI nennt ihn, legt bei Bedarf einen `Q` an und arbeitet mit Annahme weiter. Sie ändert Artefakte der Vorschritte nicht selbst.
 
-**Rückwirkung auf Schritt 8:** Bei einer Neuplanung können Stufen mit vorhandener Feature Story betroffen sein (Umfang geändert, Release verschoben, geteilt). Die KI nennt die betroffenen Stories. Deren Status geht nach Freigabe auf `draft`.
+**Rückwirkung auf die Spezifikation:** Bei einer Neuplanung können Stufen mit vorhandener Feature Story betroffen sein (Umfang geändert, Release verschoben, geteilt). Die KI nennt die betroffenen Stories. Deren Status geht nach Freigabe auf `draft`.
 
 ## 5. Kernfragen
 
@@ -154,4 +156,4 @@ Details und Signale: `heuristics.md`.
 3. Reicht S/M/L als Größe, oder braucht die Release-Planung mehr?
 4. Wie viele Releases plant man sinnvoll in der Vorphase (MVP plus zwei, Rest in "später")?
 5. Ist die Feature Map als Markdown-Tabelle bei vielen Prozessen lesbar, oder braucht es eine Darstellung je Kontext bzw. den Export nach Miro?
-6. Soll die Roadmap mit dem Kunden in einem Folgetermin abgestimmt werden, bevor Schritt 8 beginnt?
+6. Soll die Roadmap mit dem Kunden in einem Folgetermin abgestimmt werden, bevor die Spezifikation beginnt?

@@ -85,12 +85,12 @@ Beide Schritte laufen in einem Skill (`feature-map`, Entscheidung RE 2026-11-27)
 - **Features** high level, je ein Nutzerwert in genau einem Bounded Context, mit Strategie aus der Subdomänen-Art: Core selbst bauen und vertiefen, Supporting einfach halten, Generic zukaufen oder integrieren, für frühe Stufen Übergangslösung möglich.
 - **Ausbaustufen** je Feature (`F-001.1`, iterativ) und **Releases** über alle Features (`REL-001` = MVP, inkrementell).
 - **Feature Map** analog zum Story Mapping: Backbone (Prozesse in Nutzerreihenfolge) × Releases. Das MVP ist ein durchgängiger Walking Skeleton mit mindestens einer Core-Stufe.
-- **Die Ausbaustufe ist die Einheit der Feature Story** in Schritt 8. Die Größenregel (ein KI-Agent setzt sie in einem Arbeitsgang um) gilt für die Stufe.
+- **Die Ausbaustufe ist die Einheit der Feature Story** im nachfolgenden Spezifikationsabschnitt (Schritt 8, eigener Skill). Die Größenregel (ein KI-Agent setzt sie in einem Arbeitsgang um) gilt für die Stufe.
 - Artefakte: `roadmap/roadmap.md`, `roadmap/feature-map.md`, `features/F-<nr>-<kurzname>/F-<nr>-<kurzname>.md` (ein Ordner je Feature).
 
 ## 8. BDD → ACs → Feature Description (low level)
 
-**Skill:** `feature-story` (offen). Läuft je Release, Ausbaustufe für Ausbaustufe in der Reihenfolge der Feature Map: erst detaillieren, dann Szenarien, dann Gate und Freigabe.
+**Skill:** `feature-story` (v0.6.0), Spezifikation siehe [Spezifikation Feature Story](../skills/feature-story/references/spec.md). Eigener Workflowabschnitt nach der Discovery-Phase (Schritte 1 bis 7), startet in einer neuen Session. Läuft je Release, **je Session eine Ausbaustufe** in der Reihenfolge der Feature Map, in 4 Runden: Eingang und Umfang, Detaillieren, Szenarien, Gate und Freigabe.
 
 **Ziel:** Selbsttragende Feature Story mit BDD-Specs **je Ausbaustufe**, die ein KI-Agent im SWE ohne Rückfragen umsetzen kann.
 
@@ -100,7 +100,7 @@ Beide Schritte laufen in einem Skill (`feature-map`, Entscheidung RE 2026-11-27)
 1. **Ziel und Wert** (Rückbezug auf Vision)
 2. **BC und Sprache:** relevante Glossarbegriffe (IDs)
 3. **Domänenmodell-Ausschnitt:** Commands, Events, Policies, Aggregates, Read Models mit Regeln und Invarianten
-4. **BDD-Szenarien** (`SC-xxx`) in **Gherkin** (entschieden 2026-11-27). Ablage als `.feature`-Datei oder als Gherkin-Block in Markdown ist noch offen
+4. **BDD-Szenarien** (`SC-<Stufe>-<lfd>`, z. B. `SC-004.1-03`) in **Gherkin** (entschieden 2026-11-27), abgelegt als **Markdown mit Gherkin-Blöcken**, eine Datei je Stufe im Ordner des Features (entschieden 2026-11-29)
 5. **Schnittstellen** zu anderen BCs laut Context Map
 6. **UX-Hinweise**
 7. **Out of Scope, offene Annahmen**
@@ -139,7 +139,7 @@ Im MVP werden diese als Prompt-Vorlagen in den Skills geführt und später zu ei
 | 2 | `ubiquitous-language` | 4 + Sprachwächter | Prototyp vorhanden |
 | 3 | `context-mapping` | 5 | Prototyp vorhanden |
 | 4 | `feature-map` | 6 + 7 | Prototyp vorhanden |
-| 5 | `feature-story` | 8 | offen |
+| 5 | `feature-story` | 8 | Prototyp vorhanden |
 | 6 | `vision-synthesis` | 1 | offen |
 | 7 | Domain-Critic, Consistency-Checker | Querschnitt | offen |
 

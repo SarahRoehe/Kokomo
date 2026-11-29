@@ -34,6 +34,8 @@ Besonderheiten (Quellen, Formate, Sprache): _noch auszufüllen_
 
 ## Stand der Workflow-Schritte
 
+**Discovery-Phase** (Schritte 1 bis 7, endet mit der freigegebenen Feature Map):
+
 | # | Schritt | Status | Anmerkung |
 |---|---|---|---|
 | 1 | Product Vision | offen | |
@@ -43,4 +45,9 @@ Besonderheiten (Quellen, Formate, Sprache): _noch auszufüllen_
 | 5 | Context Map | offen | |
 | 6 | Features (high level) | offen | |
 | 7 | Roadmap / MVP | offen | |
-| 8 | BDD-Specs | offen | |
+
+**Spezifikationsabschnitt** (eigener Skill `feature-story`, eigene Session, je Session eine Ausbaustufe):
+
+| Stufe | Release | Story-Status | Anmerkung |
+|---|---|---|---|
+| noch keine Stufe spezifiziert | | | |

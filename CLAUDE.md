@@ -86,7 +86,8 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 - **Feature Map und Roadmap (v0.5.0):** Schritte 6 und 7 in **einem** Skill `feature-map` (Entscheidung RE), weil Features finden und in Stufen und Releases schneiden in einer Feature Map zusammengehören. 5 Runden (Backbone und Ziele, Features schneiden, Strategie und Ausbaustufen, Releases schneiden, Verankern). Agil: Features wachsen in **Ausbaustufen** (`F-001.1`, iterativ), Releases sind Scheiben über alle Features (`REL-001` = MVP als Walking Skeleton, inkrementell). Feature Map = Backbone (Prozesse in Nutzerreihenfolge) × Releases. Strategie aus der Subdomänen-Art: Core eigen und tief, Supporting eigen einfach, Generic Standardlösung, Übergangslösung für frühe Stufen. Ein Ordner je Feature (`features/F-<nr>-<kurzname>/`), damit Schritt 8 die Stories daneben ablegen kann. Feature-Dateien sind führend, Map und Graph werden erzeugt. Ziele bekommen `GOAL`-IDs in `roadmap/roadmap.md`, solange die Vision keine hat.
 - **Einheit der Feature Story (entschieden):** die **Ausbaustufe**, nicht das ganze Feature. Die Größenregel gilt für die Stufe.
 - **Schritt 8 als eigener Skill `feature-story`:** je Release, Stufe für Stufe: detaillieren, Gherkin-Szenarien, Gate. Detaillieren und BDD gehören zusammen, weil Szenarien Lücken im Detail aufdecken.
-- **BDD-Format:** **Gherkin** (entschieden). Ablage (`.feature` oder Markdown) offen, wird mit dem Bau von `feature-story` entschieden.
+- **BDD-Format:** **Gherkin** (entschieden). Ablage: **Markdown mit Gherkin-Blöcken**, eine Datei je Ausbaustufe im Ordner des Features (entschieden 2026-11-29). Ein Export nach `.feature` bleibt später möglich.
+- **Spezifikationsabschnitt (v0.6.0):** Schritte 1 bis 7 bilden die Discovery-Phase, `feature-story` ist ein eigener Abschnitt mit eigener Session. Schnittstelle: `roadmap/feature-map.md` und `features/F-*/F-*.md`. Je Session eine Stufe, Übergabenotiz in `_state/feature-story.yaml`.
 - **Ordnerstruktur:** `DDD Discovery Workflow/` enthält `workflow/` (Workflow-Repo) und `projects/<name>/` (Projekt-Repos, auch mehrere Beispielprojekte für die Optimierung). Nach der MVP-Optimierung werden beide in getrennte Git-Repos überführt.
 - **Schritte 1 und 2** laufen ohne Skill: Der RE legt Product Vision und Big-Picture-ES (Miro-Übertragung) selbst im Projekt ab (`knowledge/vision/`, `knowledge/eventstorming/`). Format ist frei, `process-modelling` normiert den Eingang im Dialog.
 
@@ -100,7 +101,7 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 
 - Genauigkeit des SVG-Skripts gegen weitere Boards
 - Ist Frage für Frage mit Rückfragen (v0.2.0) für den RE angenehm?
-- Ablage der Gherkin-Szenarien: `.feature`-Datei oder Gherkin-Block in Markdown, und wer die Specs konsumiert
+- Ablage der Gherkin-Szenarien: entschieden (Markdown mit Gherkin-Blöcken). Offen: Braucht es einen maschinellen Export nach `.feature`, und wer konsumiert die Specs im SWE?
 - Größenregeln für Ausbaustufen (Schnittachsen, Warnsignale)
 - Sprachwächter: Korrigiert er zu viel oder zu wenig selbständig? Stören Sprachfragen den Fluss anderer Skills?
 - Braucht Runde 5 (BC-Grenzen) einen Folge-Workshop mit dem Kunden?
@@ -115,8 +116,8 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 | `process-modelling` | 3 | v0.2.0 in `skills/process-modelling/`, Testlauf 2 im Beispielprojekt abgeschlossen (2026-11-26), Feedback Nr. 5 und 6 offen |
 | `ubiquitous-language` | 4 + Sprachwächter | v0.3.0 in `skills/ubiquitous-language/`, Modus A im Beispielprojekt durchlaufen (2026-11-26), Modus B als Sprachwächter noch nicht getestet |
 | `context-mapping` | 5 | v0.4.0 in `skills/context-mapping/`, Testlauf im Beispielprojekt abgeschlossen (2026-11-27): 4 interne BCs plus BC-090 extern, 4 Subdomänen (2 Core), 5 Beziehungen. Kein neues Workflow-Feedback |
-| `feature-map` | 6 + 7 | v0.5.0 in `skills/feature-map/`, noch nicht getestet |
-| `feature-story` | 8 | offen (Detaillierung und Gherkin-Szenarien je Ausbaustufe) |
+| `feature-map` | 6 + 7 | v0.5.0 in `skills/feature-map/`, Testlauf im Beispielprojekt abgeschlossen (2026-11-27): Runde 1 bis 5, 15 Features, 32 Ausbaustufen, 5 Releases. Workflow-Feedback Nr. 8 bis 15 offen (Sprachprüfung, Begründung der Priorität, Schritt 8 herauslösen, Vorrunde Eingang klären, Heuristiken) |
+| `feature-story` | 8 (Spezifikationsabschnitt) | v0.6.0 in `skills/feature-story/`, noch nicht getestet. 4 Runden je Stufe, je Session eine Stufe, Ablage Markdown mit Gherkin-Blöcken (Entscheidung RE 2026-11-29) |
 | `vision-synthesis` | 1 | offen |
 | Domain-Critic, Consistency-Checker, Workshop-Facilitator | Querschnitt | offen |
 
@@ -134,4 +135,4 @@ Reihenfolge: Skills werden in der Reihenfolge gebaut, in der sie mit dem Beispie
 
 ## Nächster Schritt
 
-Testlauf von `feature-map` (v0.5.0, Schritte 6 und 7) im Beispielprojekt `../projects/beispielprojekt/`. Schritt 3 bis 5 sind dort abgeschlossen (Context Map seit 2026-11-27). Der RE startet den Skill in einer frischen Session im Projektordner. Erste Prüfpunkte: Trägt das Backbone aus Prozessen, passen Schnittachsen und Größenregeln für Ausbaustufen, ist die Feature Map als Tabelle lesbar. Offen im Beispielprojekt: `workflow-feedback.md` Nr. 5 (Visualisierung am Rundenende), Nr. 6 (Kontext und Tokenverbrauch über viele Runden), Nr. 7 (Absicherung des Blocks "Sprachprüfung", für `context-mapping` und `feature-map` umgesetzt). Danach `feature-story` (Schritt 8) bauen und dabei die Ablage der Gherkin-Szenarien entscheiden.
+Testlauf von `feature-story` (v0.6.0) im Beispielprojekt `../projects/beispielprojekt/`: Der RE startet den Skill in einer frischen Session im Projektordner mit der ersten Stufe des MVP. Erste Prüfpunkte: Trägt die Szenarienableitung (Menge, Sorgfalt nach Art), ist die Story für einen Agenten selbsttragend, reicht die Übergabenotiz für den Sessionwechsel, wie groß wird eine Story-Datei. Danach offenes Feedback Nr. 5 bis 10 und 12 bis 14 priorisieren und für die übrigen Skills einarbeiten (v0.7.0). Schritt 1 bis 7 im Beispielprojekt sind abgeschlossen (Feature Map und Roadmap freigegeben am 2026-11-27).

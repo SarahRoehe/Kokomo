@@ -19,9 +19,9 @@ Sprache: Deutsch für Dialog und Fachbegriffe der Domäne, englisch für Struktu
 - **Iterativ (Tiefe):** Jedes Feature wächst in **Ausbaustufen** (`F-003.1`, `F-003.2`, ...). Stufe 1 ist die einfachste Fassung mit erkennbarem Nutzen, spätere Stufen ergänzen Varianten, Ausnahmen, Automatisierung und Komfort.
 - **Feature Map:** Spalten = Backbone (Prozesse, gruppiert nach Bounded Context), Zeilen = Releases. In den Zellen stehen Ausbaustufen. Die oberste Zeile ist das MVP: ein durchgängiger Walking Skeleton.
 - **DDD-Strategie:** Die Subdomänen-Art aus Schritt 5 bestimmt, wie viel eigene Entwicklung ein Feature bekommt. Core: selbst bauen, mehrere Stufen, früh und tief. Supporting: selbst bauen, einfach, wenige Stufen. Generic: Standardlösung zukaufen oder integrieren, das Feature beschreibt die Integration. Für frühe Releases ist eine Übergangslösung (manuell, Stub) möglich.
-- **Einheit für Schritt 8:** Die **Ausbaustufe** ist die Einheit, die später eine Feature Story mit BDD-Specs bekommt und die ein KI-Agent im SWE in einem Arbeitsgang umsetzt. Die Größenregel gilt deshalb für die Stufe, nicht für das ganze Feature.
+- **Einheit für die Spezifikation:** Die **Ausbaustufe** ist die Einheit, die im nachfolgenden Abschnitt eine Feature Story mit BDD-Specs bekommt und die ein KI-Agent im SWE in einem Arbeitsgang umsetzt. Die Größenregel gilt deshalb für die Stufe, nicht für das ganze Feature.
 
-Features bleiben in diesem Skill **high level**: Nutzen, Kontext, beteiligte Modell-IDs, Umfang je Stufe in Stichworten. Szenarien, Detailregeln und DoD entstehen erst in Schritt 8 (Skill `feature-story`), und nur für die Stufen des jeweiligen Releases.
+Features bleiben in diesem Skill **high level**: Nutzen, Kontext, beteiligte Modell-IDs, Umfang je Stufe in Stichworten. Szenarien, Detailregeln und DoD gehören nicht hierher, sie entstehen im nachfolgenden Spezifikationsabschnitt.
 
 ## Was dir vorliegt und was das bedeutet
 
@@ -45,7 +45,7 @@ knowledge/
     feature-map.md               Feature Map (Backbone × Releases), Abhängigkeitsgraph (Mermaid)
   features/
     F-001-<kurzname>/
-      F-001-<kurzname>.md        Feature high level mit Ausbaustufen (Schritt 8 legt hier je Stufe die Feature Story ab)
+      F-001-<kurzname>.md        Feature high level mit Ausbaustufen (die Spezifikation legt daneben je Stufe die Feature Story ab)
   open-questions.md
   _state/feature-map.yaml        Dialogzustand
 ```
@@ -132,7 +132,7 @@ Prüfe und melde Abweichungen einzeln:
 - Die Artefakte benutzen die Glossarbegriffe (Sprachprüfung ohne offene Befunde).
 - Der RE hat Roadmap, Feature Map und Features freigegeben und bei Bedarf mit dem Kunden abgestimmt.
 
-Setze danach in `_state/` `schritt6: abgeschlossen` und `schritt7: abgeschlossen`. Nenne den Folgeschritt: Feature Stories mit BDD-Specs für die Stufen des MVP (Schritt 8, Skill `feature-story`), in der Reihenfolge aus der Feature Map.
+Setze danach in `_state/` `schritt6: abgeschlossen` und `schritt7: abgeschlossen`. Nenne die **Übergabe**: Die Discovery-Phase (Schritte 1 bis 7) ist mit der freigegebenen Feature Map abgeschlossen. Eingang des Spezifikationsabschnitts sind `roadmap/feature-map.md` und `features/F-*/F-*.md` (Stufen mit Release und Reihenfolge). Der Abschnitt startet in einer neuen Session mit eigenem Skill.
 
 ## Workflow-Feedback
 
@@ -146,7 +146,7 @@ Der Workflow soll aus jedem Projektlauf lernen. Beobachtet der RE oder du eine S
 ## Dos und Don'ts
 
 - **Nie mehr als eine Frage pro Nachricht.** Risikoarmes als Sammelvorschlag mit einer Bestätigungsfrage.
-- Features high level halten. Keine Szenarien, keine Akzeptanzkriterien, keine DoD je Stufe: Das macht Schritt 8.
+- Features high level halten. Keine Szenarien, keine Akzeptanzkriterien, keine DoD je Stufe: Das gehört in den nachfolgenden Spezifikationsabschnitt.
 - Jede Ausbaustufe liefert einen erkennbaren Nutzen und ist allein abnehmbar. Keine technischen Schichten als Stufen ("erst Datenmodell, dann Oberfläche").
 - Core nicht unterschätzen: Core-Features bekommen eigene Entwicklung und meist mehrere Stufen. Supporting nicht vergolden. Generic nicht nachbauen, wenn es eine Standardlösung gibt.
 - Jeden Schnitt- und Release-Vorschlag in einem Satz begründen.

@@ -2,6 +2,18 @@
 
 Format: Version, Datum, Änderungen. Bei Änderungen an Dateistruktur oder Vorlagen steht ein **Migrationshinweis** für bestehende Projekte dabei.
 
+## 0.6.0 – 2026-11-29
+
+- **Neuer Skill `feature-story`** (Spezifikationsabschnitt, früher Schritt 8) mit 4 Runden je Ausbaustufe: Eingang und Umfang (Lückeninventur, Datenmodell der Stufe wird übernommen), Detaillieren (Ziel, Domänenmodell-Ausschnitt, Regeln und Invarianten, Schnittstellen, UX-Hinweise, Out of Scope), Szenarien (Gherkin je Command, Policy, Read Model und Schnittstelle, Sorgfalt nach Subdomänen-Art, Abdeckungsmatrix), Gate und Freigabe (selbsttragende Story, DoD).
+- **Entscheidung (RE): Ablage als Markdown mit Gherkin-Blöcken**, eine Datei je Stufe (`features/F-<nr>-<kurzname>/F-<nr>.<n>-<stufenname>.md`). Ein Export nach `.feature`-Dateien bleibt später möglich. Szenario-IDs `SC-<Stufe>-<lfd>` (Vorschlag).
+- **Je Session eine Stufe** (Feedback Nr. 15, Nr. 6): Zustand in `_state/feature-story.yaml` mit Pflichtblock `uebergabe` (nächste Stufe, Einstiegssatz, Stand, Hinweise, offene Punkte). Der Skill empfiehlt nach jeder freigegebenen Stufe Commit und neue Session.
+- **Sprachprüfung** wörtlich eingebunden, ergänzt um maschinelle Suche aller `Nicht verwenden`-Begriffe mit Beugungen und um Protokollpflicht für jede Prüfung, auch ohne Befund (Feedback Nr. 8 und 12, für diesen Skill umgesetzt, für die übrigen Skills offen). Frageschlange wird am Rundenende bereinigt (Feedback Nr. 9, für diesen Skill).
+- **`feature-map`:** Schritt 8 herausgelöst (Feedback Nr. 11). Die Verweise auf "Schritt 8" und `feature-story` sind durch eine neutrale Übergabe ersetzt: Die Discovery-Phase (Schritte 1 bis 7) endet mit der freigegebenen Feature Map, Eingang der Spezifikation sind `roadmap/feature-map.md` und `features/F-*/F-*.md`. Der Abschnitt "Feature Stories" in der Feature-Datei bleibt als Platzhalter.
+- **Übersichtsspezifikation:** Schritt 8 beschreibt den Skill, die Ablage und die Szenario-IDs. Die Discovery-Phase (1 bis 7) und der Spezifikationsabschnitt sind getrennt.
+- **Projektvorlage:** `CLAUDE.md` trennt Discovery-Phase (Schritte 1 bis 7) und Spezifikationsabschnitt (Tabelle je Stufe).
+
+**Migrationshinweis:** Keine Migration nötig. Bestehende Projekte können die zwei Tabellen "Stand der Workflow-Schritte" aus der Vorlage übernehmen. Die Skills kommen über die Junction automatisch an. Offen bleiben die Feedback-Einträge Nr. 5, 6 (für `feature-story` berücksichtigt), 7 bis 10 und 12 bis 14 für die übrigen Skills.
+
 ## 0.5.0 – 2026-11-27
 
 - **Neuer Skill `feature-map`** (Schritte 6 und 7 zusammen, Entscheidung RE) mit 5 Runden: Backbone und Ziele, Features schneiden (Schnittregeln, Abdeckung), Strategie und Ausbaustufen (Strategie aus der Subdomänen-Art, Schnittachsen für Stufen, Größe S/M/L), Releases schneiden (Kriterien, MVP als Walking Skeleton, abhängigkeitsvollständig), Verankern.

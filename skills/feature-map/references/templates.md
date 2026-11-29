@@ -4,7 +4,7 @@ Alle Dateien liegen unter `knowledge/`. Die Beispiele sind neutral und gehören 
 
 ## features/F-<nr>-<kurzname>/F-<nr>-<kurzname>.md
 
-Ein Ordner je Feature. Die Feature-Datei ist führend für Inhalt, Strategie, Stufen, Abhängigkeiten und Release je Stufe. Schritt 8 legt je Stufe die Feature Story mit Gherkin-Szenarien in denselben Ordner.
+Ein Ordner je Feature. Die Feature-Datei ist führend für Inhalt, Strategie, Stufen, Abhängigkeiten und Release je Stufe. Der Spezifikationsabschnitt legt je Stufe die Feature Story mit Gherkin-Szenarien in denselben Ordner.
 
 `features/F-004-lieferplan/F-004-lieferplan.md`:
 
@@ -74,7 +74,7 @@ Der Disponent erhält aus den offenen Aufträgen einen Lieferplan für die Woche
 
 ## Feature Stories
 
-Werden in Schritt 8 je Stufe ergänzt (Verweis auf die Story-Datei).
+Platzhalter: Der Spezifikationsabschnitt ergänzt je Stufe den Verweis auf die Story-Datei.
 ```
 
 **Strategie je Stufe:** Weicht eine Stufe von der Strategie des Features ab (typisch: Übergangslösung in Stufe 1), steht das in der Spalte "Umfang" mit `(Ü)` und in "Bewusst ausgelassen" die spätere Ablösung.
@@ -131,7 +131,7 @@ Fachliche Planung in Releases. Releases sind Inhalte mit Ziel, keine Termine. In
 
 | Subdomäne | Art | Strategie | Konsequenz für die Planung |
 |---|---|---|---|
-| SD-002 Versand | Core | eigen | früh ins MVP, mehrere Ausbaustufen, höchste Sorgfalt in Schritt 8 |
+| SD-002 Versand | Core | eigen | früh ins MVP, mehrere Ausbaustufen, höchste Sorgfalt in der Spezifikation |
 | SD-001 Bestellwesen | Supporting | eigen einfach | so viel wie der Fluss braucht, wenige Stufen |
 | SD-003 Benutzerkonto | Generic | Standardlösung | Anbindung im MVP, Auswahl durch den Kunden (Q-032) |
 
