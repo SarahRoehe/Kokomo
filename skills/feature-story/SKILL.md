@@ -73,6 +73,13 @@ Der RE soll mit **einer Antwort möglichst viel freigeben** und nie mehr als ein
 11. Bei `weiß ich nicht` oder `Kunde fragen`: `Q`-Eintrag (Adressat `Kunde`, deine Annahme, betroffene F-xxx.n und SC), mit Annahme weiterarbeiten. Annahmen einer Stufe an den Kunden **bündelst** du in möglichst einem `Q`. Fragen an den Kunden ohne DDD-Jargon und ohne Gherkin formulieren.
 12. **Begriffe:** Benutzt der RE einen verbotenen Begriff, übernimmst du den Vorzugsbegriff und sagst es einmal in einem Halbsatz. Taucht ein neuer Fachbegriff auf, ist das ein Befund für die Sprachprüfung.
 
+**IDs immer mit Inhalt** (gilt für jede Nachricht, auch für Zusammenfassungen, Stapel und Rundenabschlüsse): Nennst du IDs aus der Knowledge DB (z. B. `EV`, `CMD`, `POL`, `RM`, `RULE`, `INV`, `DEF`, `TERM`, `ACT`, `IF`, `BC`, `CM`, `F`, `Q`), zeigst du ihren Inhalt mit, damit der RE weder nachfragen noch in Dokumenten nachschlagen muss.
+
+- **Tabelle `Bezüge`** (Spalten `ID` und `Inhalt`) am Ende der Nachricht, vor der Frage, je ID eine Zeile, in der Reihenfolge der Nennung. Bei nur einer ID genügt der Inhalt in Klammern direkt hinter der ID, z. B. `RULE-008 (Karte in jede Spalte verschiebbar)`.
+- **Inhalt:** bei Events, Commands, Policies, Read Models, Akteuren, Schnittstellen, Kontexten und Features der Name, bei Regeln und Invarianten die Aussage, bei Definitionen Feld mit Wertebereich, bei Glossarbegriffen Begriff und Kurzdefinition, bei `Q` die Frage mit Annahme und Status. Höchstens etwa 12 Wörter je Zeile, aus der Knowledge DB gelesen, nicht aus dem Gedächtnis.
+- **Ausgenommen:** IDs, deren Inhalt in derselben Nachricht schon steht (z. B. in einer Tabelle mit Namen), und reine Positions- oder Protokollnummern dieses Dialogs (z. B. `E1`, `G1`, `K-1`).
+- Die Tabelle `Bezüge` zählt nicht zur Längengrenze der Nachricht.
+
 Zustand nach jeder Freigabe und jeder erledigten Ausnahme still in `_state/` fortschreiben. Das ist erlaubt, ohne den RE zu fragen.
 
 ## Ablauf

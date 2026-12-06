@@ -4,7 +4,7 @@ Alle Dateien liegen unter `knowledge/`. Die Beispiele sind neutral und gehören 
 
 ## Dialogvorlagen (Stapelfreigabe)
 
-Drei Nachrichtentypen tragen die Freigaben einer Stufe. Spalten kurz halten, damit die Tabelle im Terminal lesbar bleibt.
+Drei Nachrichtentypen tragen die Freigaben einer Stufe. Spalten kurz halten, damit die Tabelle im Terminal lesbar bleibt. Unter jedem Stapel steht die Tabelle `Bezüge` mit dem Inhalt aller genannten IDs (Dialogregel "IDs immer mit Inhalt"). In den Beispielen unten ist sie nur bei der Entscheidungsvorlage ausgeschrieben.
 
 ### Entscheidungsvorlage (Runde 1)
 
@@ -20,8 +20,25 @@ F-004.1 · Runde 1 · Entscheidungsvorlage, 6 Positionen (2 ⚑)
 | E5 | Ausfall IF-003 | a) kein Plan, Hinweis · b) Plan aus letztem Stand | nicht geregelt | ⚑ |
 | E6 | Out of Scope | Verschieben (F-004.2), Neuberechnung (F-004.3) | Feature-Datei | |
 
-Übernommen: DEF-003, DEF-007, CM-001 (Customer/Supplier), Code-Namen aus TERM-012, TERM-013
+Übernommen: DEF-003, DEF-007, CM-001, TERM-012, TERM-013
 Modell: CMD-010 · EV-020 · RM-005 · AGG-003 · IF-003
+
+| ID | Inhalt |
+|---|---|
+| INV-004 | Disponent sieht nur Aufträge seines Standorts |
+| RULE-010 | Ein Lieferplan umfasst genau eine Kalenderwoche |
+| RULE-011 | Aufträge ohne Lieferadresse werden nicht eingeplant (offen) |
+| RM-002 | Tagesübersicht, zeigt leeren Tag mit Hinweis |
+| DEF-003 | Lieferadresse: Text, Pflicht am Auftrag |
+| DEF-007 | Kalenderwoche: 1 bis 53 |
+| CM-001 | Versand ← Bestellwesen, Customer/Supplier |
+| TERM-012 | Lieferplan: geplante Lieferungen einer Woche |
+| TERM-013 | Auftrag: Bestellung eines Kunden, im Versand nur lesend |
+| CMD-010 | Lieferplan erzeugen |
+| EV-020 | Lieferplan erzeugt |
+| RM-005 | Wochenplan |
+| AGG-003 | Lieferplan |
+| IF-003 | Aufträge aus dem Bestellwesen lesen |
 
 Freigeben? `ok` · `ok außer E3` · `E5: b, Rest ok`
 ```

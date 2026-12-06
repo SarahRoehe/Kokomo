@@ -2,6 +2,14 @@
 
 Format: Version, Datum, Änderungen. Bei Änderungen an Dateistruktur oder Vorlagen steht ein **Migrationshinweis** für bestehende Projekte dabei.
 
+## 0.7.1 – 2026-12-06
+
+- **Alle Skills: IDs immer mit Inhalt** (Feedback Nr. 17, Wunsch RE). Bisher nannten Rückfragen nur IDs (z. B. `EV-026`, `RULE-008`, `Q-027`), und der RE musste nachfragen oder nachschlagen. Neuer, gleichlautender Block in den Dialogregeln aller fünf Skills: Genannte IDs stehen mit Inhalt in einer Tabelle `Bezüge` (ID, Inhalt) vor der Frage, bei einer einzelnen ID in Klammern. Inhalt je Art festgelegt (Name, Regelaussage, Feld mit Wertebereich, Frage mit Annahme), aus der Knowledge DB gelesen, höchstens etwa 12 Wörter. Ausgenommen sind IDs, deren Inhalt schon in der Nachricht steht, und Positionsnummern.
+- `feature-story`: Beispiel der Entscheidungsvorlage zeigt die Tabelle `Bezüge`.
+- Übersichtsspezifikation und `CLAUDE.md` (Entscheidung, Arbeitsweise für neue Skills) ergänzt.
+
+**Migrationshinweis:** Keine Migration nötig. Die Skills kommen über die Junction automatisch an.
+
 ## 0.7.0 – 2026-12-06
 
 - **`feature-story`: Stapelfreigabe statt Einzelbestätigung** (Feedback Nr. 16, Entscheidung RE). Im ersten Lauf hat der RE fast alle Empfehlungen einzeln bestätigt, das war der größte Zeitaufwand. Empfehlungen kommen jetzt gebündelt als **Entscheidungsvorlage** (Positionen `E1…`), **Szenarienkatalog** (eine Zeile je Szenario, Gherkin erst nach Freigabe) und **Gate-Übersicht** (Befunde `G1…`). Freigabe mit `ok`, `ok außer E4, E5` oder `E5: b, Rest ok`. Ausnahmen werden danach einzeln geklärt.

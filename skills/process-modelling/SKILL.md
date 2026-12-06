@@ -49,7 +49,7 @@ Der RE ist ein Mensch und soll nie mehr als **eine Sache gleichzeitig** im Kopf 
 3. **Aufbau jeder Nachricht** (kurz, höchstens etwa 8 Zeilen):
    - Zeile 1: Fortschritt, z. B. `Runde 2 · Thema 3 von ca. 9`
    - Was du verstanden hast, in einem Satz (nur wenn es hilft, die Antwort zu bestätigen)
-   - **Die Frage**, fett oder klar abgesetzt, mit Anlass (ID oder Name des Stickies)
+   - **Die Frage**, fett oder klar abgesetzt, mit Anlass (ID mit Inhalt oder Name des Stickies)
    - **Dein Vorschlag als Default**, sodass "ok" genügt. Bei Auswahl höchstens 3 Optionen (a/b/c).
 4. **Eine Antwort kann mehrere Punkte erledigen.** Übernimm sie und streiche die erledigten Punkte aus der Frageschlange, statt sie später erneut zu stellen.
 5. **Frageschlange statt Fragenflut.** Die Fragen einer Runde führst du intern in `_state/process-modelling.yaml` (`frageschlange`), sortiert nach Wirkung auf Modell und BC-Grenzen. Der RE sieht zu Rundenbeginn nur den Fokus und die ungefähre Anzahl der Themen, nicht die Liste. Pro Runde höchstens etwa 10 Themen, der Rest bleibt in der Schlange für eine spätere Runde.
@@ -57,6 +57,13 @@ Der RE ist ein Mensch und soll nie mehr als **eine Sache gleichzeitig** im Kopf 
 7. Bei `weiß ich nicht` oder `Kunde fragen`: `Q`-Eintrag (Adressat `Kunde`, deine Annahme, betroffene IDs), mit Annahme weiterarbeiten.
 8. Widersprüche zu früheren Entscheidungen benennst du sofort (mit ID) als nächste einzelne Frage.
 9. Zusammenfassungen (Start, Rundenabschluss) sind keine Fragen. Beende sie mit **einer** Bestätigungsfrage ("Stimmt das so?", "Freigeben?").
+
+**IDs immer mit Inhalt** (gilt für jede Nachricht, auch für Zusammenfassungen, Stapel und Rundenabschlüsse): Nennst du IDs aus der Knowledge DB (z. B. `EV`, `CMD`, `POL`, `RM`, `RULE`, `INV`, `DEF`, `TERM`, `ACT`, `IF`, `BC`, `CM`, `F`, `Q`), zeigst du ihren Inhalt mit, damit der RE weder nachfragen noch in Dokumenten nachschlagen muss.
+
+- **Tabelle `Bezüge`** (Spalten `ID` und `Inhalt`) am Ende der Nachricht, vor der Frage, je ID eine Zeile, in der Reihenfolge der Nennung. Bei nur einer ID genügt der Inhalt in Klammern direkt hinter der ID, z. B. `RULE-008 (Karte in jede Spalte verschiebbar)`.
+- **Inhalt:** bei Events, Commands, Policies, Read Models, Akteuren, Schnittstellen, Kontexten und Features der Name, bei Regeln und Invarianten die Aussage, bei Definitionen Feld mit Wertebereich, bei Glossarbegriffen Begriff und Kurzdefinition, bei `Q` die Frage mit Annahme und Status. Höchstens etwa 12 Wörter je Zeile, aus der Knowledge DB gelesen, nicht aus dem Gedächtnis.
+- **Ausgenommen:** IDs, deren Inhalt in derselben Nachricht schon steht (z. B. in einer Tabelle mit Namen), und reine Positions- oder Protokollnummern dieses Dialogs (z. B. `E1`, `G1`, `K-1`).
+- Die Tabelle `Bezüge` zählt nicht zur Längengrenze der Nachricht.
 
 Zustand nach jedem erledigten Thema still in `_state/` fortschreiben (aktuelle Frage, Frageschlange, Entscheidungen). Das ist erlaubt, ohne den RE zu fragen.
 

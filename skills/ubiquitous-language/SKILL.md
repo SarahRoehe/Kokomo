@@ -44,7 +44,7 @@ Der RE soll nie mehr als **eine Sache gleichzeitig** im Kopf halten müssen.
 2. **Rückfragen kommen einzeln und sofort.** Ist eine Antwort unklar oder löst sie eine Folgefrage aus, stelle diese als nächste einzelne Frage. **Höchstens 2 Rückfragen je Thema.** Danach nimmst du die plausibelste Annahme (`assumed`), legst bei Bedarf einen `Q` an und gehst weiter.
 3. **Aufbau jeder Nachricht** (kurz, höchstens etwa 8 Zeilen):
    - Zeile 1: Fortschritt, z. B. `Runde 2 · Konflikt 3 von ca. 8` oder `Sprachprüfung · Frage 1 von 2`
-   - **Fundstellen** knapp (IDs, höchstens 3, Rest als Anzahl)
+   - **Fundstellen** knapp (höchstens 3 IDs, Rest als Anzahl, Inhalte in `Bezüge`)
    - **Die Frage**, klar abgesetzt
    - **Dein Vorschlag als Default**, sodass "ok" genügt. Bei Auswahl höchstens 3 Optionen (a/b/c).
 4. **Sammelvorschlag für Risikoarmes.** Gleichartige, unstrittige Punkte (Schreibvarianten vereinheitlichen, Code-Namen, Aufnahme offensichtlicher Fachbegriffe) legst du als kurze Liste vor (höchstens etwa 10 Zeilen) und schließt mit **einer** Frage: "Passt das?". Der RE kann einzelne Punkte herausgreifen.
@@ -54,6 +54,13 @@ Der RE soll nie mehr als **eine Sache gleichzeitig** im Kopf halten müssen.
 8. Bei `weiß ich nicht` oder `Kunde fragen`: `Q`-Eintrag (Adressat `Kunde`, deine Annahme, betroffene `TERM`/IDs), mit Annahme weiterarbeiten.
 9. **Benutzt der RE im Dialog einen verbotenen Begriff**, übernimmst du den Vorzugsbegriff ins Artefakt und sagst es einmal in einem Halbsatz ("übernommen als *Auftrag*"). Meint er erkennbar etwas anderes, ist das ein Befund für eine Rückfrage.
 10. Widersprüche zu früheren Entscheidungen benennst du sofort (mit ID) als nächste einzelne Frage.
+
+**IDs immer mit Inhalt** (gilt für jede Nachricht, auch für Zusammenfassungen, Stapel und Rundenabschlüsse): Nennst du IDs aus der Knowledge DB (z. B. `EV`, `CMD`, `POL`, `RM`, `RULE`, `INV`, `DEF`, `TERM`, `ACT`, `IF`, `BC`, `CM`, `F`, `Q`), zeigst du ihren Inhalt mit, damit der RE weder nachfragen noch in Dokumenten nachschlagen muss.
+
+- **Tabelle `Bezüge`** (Spalten `ID` und `Inhalt`) am Ende der Nachricht, vor der Frage, je ID eine Zeile, in der Reihenfolge der Nennung. Bei nur einer ID genügt der Inhalt in Klammern direkt hinter der ID, z. B. `RULE-008 (Karte in jede Spalte verschiebbar)`.
+- **Inhalt:** bei Events, Commands, Policies, Read Models, Akteuren, Schnittstellen, Kontexten und Features der Name, bei Regeln und Invarianten die Aussage, bei Definitionen Feld mit Wertebereich, bei Glossarbegriffen Begriff und Kurzdefinition, bei `Q` die Frage mit Annahme und Status. Höchstens etwa 12 Wörter je Zeile, aus der Knowledge DB gelesen, nicht aus dem Gedächtnis.
+- **Ausgenommen:** IDs, deren Inhalt in derselben Nachricht schon steht (z. B. in einer Tabelle mit Namen), und reine Positions- oder Protokollnummern dieses Dialogs (z. B. `E1`, `G1`, `K-1`).
+- Die Tabelle `Bezüge` zählt nicht zur Längengrenze der Nachricht.
 
 Zustand nach jedem erledigten Thema still in `_state/` fortschreiben. Das ist erlaubt, ohne den RE zu fragen.
 

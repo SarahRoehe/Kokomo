@@ -10,6 +10,7 @@ Status: Entwurf (MVP). Schritt 3 steht in [Spezifikation Schritt 3](../skills/pr
 - **Confidence:** `confirmed` (RE/Kunde bestätigt) oder `assumed` (KI-Vorschlag oder Annahme).
 - **Kundenfragen** gehen nach `open-questions.md` (Adressat, Annahme, betroffene Artefakte). Die Arbeit läuft mit Annahme weiter.
 - **Dialog statt Dump:** Skills stellen **genau eine Frage pro Nachricht** mit Default-Vorschlag. Rückfragen zu einer Antwort kommen ebenfalls einzeln und sofort (höchstens 2 je Thema, danach Annahme). Die Frageschlange liegt intern in `_state/`, nicht im Chat.
+- **IDs immer mit Inhalt (v0.7.1):** Nennt ein Skill IDs aus der Knowledge DB, zeigt er ihren Inhalt mit (Tabelle `Bezüge` mit ID und Inhalt vor der Frage, bei einer ID in Klammern), damit der RE nicht nachschlagen muss.
 - **Zustand in Dateien**, nicht im Chat (`_state/<skill>.yaml`), damit Pause und Fortsetzen funktionieren.
 - **Sprache:** Mix. Fachbegriffe der Domäne in der Sprache des Kunden (Deutsch), Strukturbegriffe englisch (Event, Command, Policy, Aggregate, Bounded Context, Feature, Given/When/Then).
 - **Traceability:** Vision-Ziel → Feature → Command/Event → Szenario ist über IDs verlinkt.

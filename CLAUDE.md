@@ -77,6 +77,7 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 - **Sticky-Schema:** Farbe = Typ (orange Event, gelb User, rosa externes System, grün Daten, grau Notiz/Überschrift). Die Legende des Boards wird vom Skript erkannt.
 - **SVG-Werkzeug:** `skills/process-modelling/scripts/svg_to_es.py` (Python, nur Standardbibliothek, Aufruf mit `python -I`). Liegt im Skill statt in `workflow/scripts/`, damit der Skill alles mitbringt. Bekannte Grenzen: Wortumbruch mitten im Wort, Bereichszuordnung per Heuristik.
 - **Dialogform (v0.2.0):** Genau **eine Frage pro Nachricht**. Rückfragen zu Antworten einzeln und sofort, höchstens 2 je Thema, danach Annahme plus `Q`. Frageschlange intern in `_state/`, der RE sieht nur Fortschritt.
+- **IDs immer mit Inhalt (v0.7.1, Wunsch RE 2026-12-06):** In jeder Nachricht aller Skills stehen genannte IDs (EV, CMD, RULE, DEF, Q usw.) mit Inhalt, als Tabelle `Bezüge` vor der Frage (bei einer ID in Klammern). Inhalt aus der Knowledge DB gelesen, höchstens etwa 12 Wörter. Ausgenommen sind IDs, deren Inhalt in der Nachricht schon steht, und Positionsnummern (`E1`, `G1`, `K-1`).
 - **Spätere Iteration:** KI schon im Event-Storming-Workshop beteiligen (Live-Rückfragen, Lückenerkennung). Nicht jetzt bauen.
 - **MVP von Schritt 3:** Aus dem Big Picture entsteht das Process Modelling durch Rückfragen der KI an den RE (5 Runden: Verstehen und Lückeninventur, Akteure/Auslöser, Commands/Policies/Regelwerke, Read Models/Daten/Definitionen, Cluster/Grenzen). Neue Artefakte `rules.md` und `definitions.md` ersetzen `domain-knowledge.md`.
 - **Einbindung der Skills:** Junction pro Projekt (nicht global), erzeugt durch `scripts/new-project.ps1`. Plugin erst nach dem MVP.
@@ -126,7 +127,7 @@ Reihenfolge: Skills werden in der Reihenfolge gebaut, in der sie mit dem Beispie
 
 ## Arbeitsweise
 
-- Neue Skills nach demselben Muster wie `process-modelling`: `SKILL.md` + `references/spec.md`, `heuristics.md`, `templates.md`. Jeder Skill enthält den Abschnitt "Workflow-Feedback".
+- Neue Skills nach demselben Muster wie `process-modelling`: `SKILL.md` + `references/spec.md`, `heuristics.md`, `templates.md`. Jeder Skill enthält den Abschnitt "Workflow-Feedback". Die Dialogregeln enthalten den Block **"IDs immer mit Inhalt"** wörtlich (Vorlage: `skills/process-modelling/SKILL.md`).
 - Jeder Skill, der ab Schritt 4 in die Knowledge DB schreibt, übernimmt den Abschnitt **"Sprachprüfung"** wörtlich aus `skills/ubiquitous-language/SKILL.md` (Abschnitt "Einbindung in andere Skills") und ruft sie vor seiner Freigabefrage auf.
 - Nichts raten, wenn der Eingang unleserlich ist: nachfragen.
 - Keine Fachlichkeit erfinden. Annahmen mit `confidence: assumed` kennzeichnen.
