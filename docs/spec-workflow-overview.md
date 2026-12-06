@@ -90,7 +90,7 @@ Beide Schritte laufen in einem Skill (`feature-map`, Entscheidung RE 2026-11-27)
 
 ## 8. BDD → ACs → Feature Description (low level)
 
-**Skill:** `feature-story` (v0.6.0), Spezifikation siehe [Spezifikation Feature Story](../skills/feature-story/references/spec.md). Eigener Workflowabschnitt nach der Discovery-Phase (Schritte 1 bis 7), startet in einer neuen Session. Läuft je Release, **je Session eine Ausbaustufe** in der Reihenfolge der Feature Map, in 4 Runden: Eingang und Umfang, Detaillieren, Szenarien, Gate und Freigabe.
+**Skill:** `feature-story` (v0.7.0), Spezifikation siehe [Spezifikation Feature Story](../skills/feature-story/references/spec.md). Eigener Workflowabschnitt nach der Discovery-Phase (Schritte 1 bis 7), startet in einer neuen Session. Läuft je Release, **je Session eine Ausbaustufe** (bei leichter Session bis zu drei) in der Reihenfolge der Feature Map, in 3 Runden mit **Stapelfreigabe**: Entscheidungsvorlage (Lücken und Detail), Szenarienkatalog, Gate und Freigabe. Der RE gibt jede Runde pauschal oder mit Ausnahmen frei (`ok außer E4`), nur Weichenstellungen werden einzeln gefragt.
 
 **Ziel:** Selbsttragende Feature Story mit BDD-Specs **je Ausbaustufe**, die ein KI-Agent im SWE ohne Rückfragen umsetzen kann.
 

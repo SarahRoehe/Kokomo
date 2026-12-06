@@ -46,7 +46,7 @@ Besonderheiten (Quellen, Formate, Sprache): _noch auszufüllen_
 | 6 | Features (high level) | offen | |
 | 7 | Roadmap / MVP | offen | |
 
-**Spezifikationsabschnitt** (eigener Skill `feature-story`, eigene Session, je Session eine Ausbaustufe):
+**Spezifikationsabschnitt** (eigener Skill `feature-story`, eigene Session, je Session eine bis drei Ausbaustufen mit Stapelfreigabe):
 
 | Stufe | Release | Story-Status | Anmerkung |
 |---|---|---|---|

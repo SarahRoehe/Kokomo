@@ -28,7 +28,16 @@ Eingang ist die freigegebene Feature Map. Konkret:
 
 **Entscheidung (Vorschlag der KI, vom RE zu bestätigen): Szenario-IDs `SC-<Stufe>-<lfd>`**, z. B. `SC-004.1-03`. Die Stufen-ID im Namen macht die Zugehörigkeit sichtbar, die laufende Nummer ist stabil und wird nie wiederverwendet.
 
-**Entscheidung (Vorschlag der KI, vom RE zu bestätigen): Je Session eine Stufe** (Feedback Nr. 15, Nr. 6). Der Zustand muss die Wiederaufnahme allein tragen (siehe Übergabe in `templates.md`). Nach jeder freigegebenen Stufe empfiehlt der Skill einen Commit und eine neue Session mit fertigem Einstiegssatz.
+**Entscheidung (Vorschlag der KI, vom RE zu bestätigen): Je Session eine Stufe** (Feedback Nr. 15, Nr. 6). Der Zustand muss die Wiederaufnahme allein tragen (siehe Übergabe in `templates.md`). Nach jeder freigegebenen Stufe empfiehlt der Skill einen Commit und eine neue Session mit fertigem Einstiegssatz. **Geändert in v0.7.0:** Mit der Stapelfreigabe ist der Dialog je Stufe kürzer. Ist die Session nach dem Gate noch leicht, darf der Skill bis zu drei Stufen in einer Session anbieten. Die Grenze wird nach dem ersten Lauf mit v0.7.0 überprüft.
+
+**Entscheidung (RE, 2026-12-06): Stapelfreigabe statt Einzelbestätigung** (Feedback Nr. 16). Im ersten Lauf (REL-001 im Beispielprojekt) hat der RE fast alle Empfehlungen einzeln mit "ja" bestätigt, und der Kunde hat alle Annahmen so beantwortet, wie sie getroffen waren. Das einzelne Bestätigen war der größte Zeitaufwand im ganzen Workflow. Darum gilt:
+
+- Empfehlungen werden **gebündelt** vorgelegt: Entscheidungsvorlage (Lücken und Detail), Szenarienkatalog (eine Zeile je Szenario, Gherkin erst danach), Gate-Übersicht (Befunde). Freigabe pauschal (`ok`) oder mit Ausnahmen (`ok außer E4, E5`). Ausnahmen werden danach einzeln geklärt.
+- **Weichen** (Entscheidungen, die andere verändern) werden weiterhin einzeln und vor dem Stapel gefragt.
+- **⚑** kennzeichnet Annahmen ohne Grundlage in den Artefakten, damit der RE seine Aufmerksamkeit dort bündelt.
+- Die Runden 1 (Eingang und Umfang) und 2 (Detaillieren) aus v0.6.0 sind zur Runde **Entscheidungsvorlage** zusammengelegt. Es bleiben 3 Runden und etwa drei Freigaben je Stufe.
+- Die Sorgfalt sinkt nicht: Der Katalog zeigt alle Szenarien, die Abdeckung bleibt Gate-Kriterium, jedes Szenario ist auf Wunsch als Gherkin abrufbar.
+- Die Regel "eine Frage pro Nachricht" aus den Vorgänger-Skills wird für diesen Skill zu "eine Freigabe pro Nachricht". Die übrigen Skills bleiben vorerst bei Einzelfragen, weil dort die Fragen öfter wirklich offen sind. Eine Übertragung wird nach Erfahrung mit diesem Skill entschieden.
 
 ## Aufbau der Story
 
@@ -50,10 +59,12 @@ Die Abdeckungsmatrix wird aus den Szenarien erzeugt und nicht von Hand gepflegt.
 
 ## Dialog und Runden
 
-4 Runden je Stufe (siehe `SKILL.md`): Eingang und Umfang, Detaillieren, Szenarien, Gate und Freigabe. Es gelten die Dialogregeln aus den Vorgänger-Skills (eine Frage pro Nachricht, Default-Vorschlag, höchstens 2 Rückfragen je Thema), mit zwei Anpassungen:
+3 Runden je Stufe (siehe `SKILL.md`): Entscheidungsvorlage, Szenarienkatalog, Gate und Freigabe. Jede Runde endet mit einer Stapelfreigabe (`ok` / `ok außer …`). Aus den Vorgänger-Skills bleiben: Default-Vorschlag mit Begründung, höchstens 2 Rückfragen je Thema (hier: je Ausnahme), Frageschlange intern, Fortschrittszeile.
 
-- **Szenarien als Sammelvorschlag je Einheit** (Command, Policy, Read Model, Schnittstelle) mit einer Bestätigungsfrage.
-- **Lücken einzeln mit Ausgangslage, Folge und höchstens drei Optionen** (Feedback Nr. 13).
+- **Weichen** einzeln mit Ausgangslage, Folge und höchstens drei Optionen (Feedback Nr. 13), vor dem Stapel.
+- **Positionen** im Stapel einzeilig mit Nummer, Thema, Vorschlag, Grund und ⚑ bei Annahmen. Ausnahmen werden wie Weichen einzeln geklärt.
+- **Szenarien** zuerst als Katalog, Gherkin erst nach Freigabe des Katalogs (in Runde 3) oder auf Wunsch einzeln.
+- Rückfallebene `einzeln`: Der RE kann für einen Stapel zur Einzelbestätigung zurückkehren.
 
 ## Gate, Rückkopplung, Zustand
 
@@ -76,3 +87,4 @@ Die Abdeckungsmatrix wird aus den Szenarien erzeugt und nicht von Hand gepflegt.
 4. Reicht die Übergabenotiz in `_state/` für den Sessionwechsel? Wachsen Story-Dateien so, dass das Wiederlesen teuer wird?
 5. Braucht es einen maschinellen Export nach `.feature`-Dateien?
 6. Szenarien der Übergangslösungen: genügt ein eigenes Szenario oder braucht es einen Ablöse-Hinweis in der späteren Stufe?
+7. Stapelfreigabe (v0.7.0): Übersieht der RE im Stapel etwas, das er früher einzeln bemerkt hätte? Hilft ⚑ bei der Auswahl? Sind 15 Positionen je Nachricht und 25 Katalogzeilen gut lesbar? Wie viele Stufen passen in eine Session?

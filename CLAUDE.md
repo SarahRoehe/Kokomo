@@ -88,6 +88,7 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 - **Schritt 8 als eigener Skill `feature-story`:** je Release, Stufe für Stufe: detaillieren, Gherkin-Szenarien, Gate. Detaillieren und BDD gehören zusammen, weil Szenarien Lücken im Detail aufdecken.
 - **BDD-Format:** **Gherkin** (entschieden). Ablage: **Markdown mit Gherkin-Blöcken**, eine Datei je Ausbaustufe im Ordner des Features (entschieden 2026-11-29). Ein Export nach `.feature` bleibt später möglich.
 - **Spezifikationsabschnitt (v0.6.0):** Schritte 1 bis 7 bilden die Discovery-Phase, `feature-story` ist ein eigener Abschnitt mit eigener Session. Schnittstelle: `roadmap/feature-map.md` und `features/F-*/F-*.md`. Je Session eine Stufe, Übergabenotiz in `_state/feature-story.yaml`.
+- **Stapelfreigabe in `feature-story` (v0.7.0, Entscheidung RE 2026-12-06):** Empfehlungen gebündelt als Entscheidungsvorlage, Szenarienkatalog und Gate-Übersicht, Freigabe mit `ok` oder `ok außer E4`, Ausnahmen danach einzeln. Weichenstellungen weiterhin einzeln vorab, ⚑ markiert Annahmen ohne Grundlage. 3 Runden statt 4, je Session bis zu drei Stufen. Grund: Im ersten Lauf wurden fast alle Empfehlungen einzeln bestätigt, und der Kunde hat alle Annahmen bestätigt. Die übrigen Skills bleiben bei Einzelfragen, bis sich der Stapel bewährt.
 - **Ordnerstruktur:** `DDD Discovery Workflow/` enthält `workflow/` (Workflow-Repo) und `projects/<name>/` (Projekt-Repos, auch mehrere Beispielprojekte für die Optimierung). Nach der MVP-Optimierung werden beide in getrennte Git-Repos überführt.
 - **Schritte 1 und 2** laufen ohne Skill: Der RE legt Product Vision und Big-Picture-ES (Miro-Übertragung) selbst im Projekt ab (`knowledge/vision/`, `knowledge/eventstorming/`). Format ist frei, `process-modelling` normiert den Eingang im Dialog.
 
@@ -117,7 +118,7 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 | `ubiquitous-language` | 4 + Sprachwächter | v0.3.0 in `skills/ubiquitous-language/`, Modus A im Beispielprojekt durchlaufen (2026-11-26), Modus B als Sprachwächter noch nicht getestet |
 | `context-mapping` | 5 | v0.4.0 in `skills/context-mapping/`, Testlauf im Beispielprojekt abgeschlossen (2026-11-27): 4 interne BCs plus BC-090 extern, 4 Subdomänen (2 Core), 5 Beziehungen. Kein neues Workflow-Feedback |
 | `feature-map` | 6 + 7 | v0.5.0 in `skills/feature-map/`, Testlauf im Beispielprojekt abgeschlossen (2026-11-27): Runde 1 bis 5, 15 Features, 32 Ausbaustufen, 5 Releases. Workflow-Feedback Nr. 8 bis 15 offen (Sprachprüfung, Begründung der Priorität, Schritt 8 herauslösen, Vorrunde Eingang klären, Heuristiken) |
-| `feature-story` | 8 (Spezifikationsabschnitt) | v0.6.0 in `skills/feature-story/`, noch nicht getestet. 4 Runden je Stufe, je Session eine Stufe, Ablage Markdown mit Gherkin-Blöcken (Entscheidung RE 2026-11-29) |
+| `feature-story` | 8 (Spezifikationsabschnitt) | v0.6.0 im Beispielprojekt getestet: REL-001 komplett (7 Stufen, 116 Szenarien), daraus Prototyp als lokale Browser-Anwendung gebaut, läuft gut. v0.7.0 mit Stapelfreigabe (3 Runden, `ok außer …`), noch nicht getestet. Ablage Markdown mit Gherkin-Blöcken |
 | `vision-synthesis` | 1 | offen |
 | Domain-Critic, Consistency-Checker, Workshop-Facilitator | Querschnitt | offen |
 
@@ -135,4 +136,4 @@ Reihenfolge: Skills werden in der Reihenfolge gebaut, in der sie mit dem Beispie
 
 ## Nächster Schritt
 
-Testlauf von `feature-story` (v0.6.0) im Beispielprojekt `../projects/beispielprojekt/`: Der RE startet den Skill in einer frischen Session im Projektordner mit der ersten Stufe des MVP. Erste Prüfpunkte: Trägt die Szenarienableitung (Menge, Sorgfalt nach Art), ist die Story für einen Agenten selbsttragend, reicht die Übergabenotiz für den Sessionwechsel, wie groß wird eine Story-Datei. Danach offenes Feedback Nr. 5 bis 10 und 12 bis 14 priorisieren und für die übrigen Skills einarbeiten (v0.7.0). Schritt 1 bis 7 im Beispielprojekt sind abgeschlossen (Feature Map und Roadmap freigegeben am 2026-11-27).
+Testlauf von `feature-story` v0.7.0 (Stapelfreigabe) mit den Stufen von REL-002 im Beispielprojekt: Dauer je Stufe gegenüber v0.6.0, übersehene Positionen, Lesbarkeit der Tabellen, Stufen je Session (offene Punkte in `skills/feature-story/references/spec.md`, Nr. 7). Danach offenes Feedback Nr. 5 bis 10 und 12 bis 14 für die übrigen Skills priorisieren und entscheiden, ob die Stapelfreigabe auf `feature-map` und `context-mapping` übertragen wird.

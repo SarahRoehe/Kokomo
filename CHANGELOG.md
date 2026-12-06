@@ -2,6 +2,19 @@
 
 Format: Version, Datum, Änderungen. Bei Änderungen an Dateistruktur oder Vorlagen steht ein **Migrationshinweis** für bestehende Projekte dabei.
 
+## 0.7.0 – 2026-12-06
+
+- **`feature-story`: Stapelfreigabe statt Einzelbestätigung** (Feedback Nr. 16, Entscheidung RE). Im ersten Lauf hat der RE fast alle Empfehlungen einzeln bestätigt, das war der größte Zeitaufwand. Empfehlungen kommen jetzt gebündelt als **Entscheidungsvorlage** (Positionen `E1…`), **Szenarienkatalog** (eine Zeile je Szenario, Gherkin erst nach Freigabe) und **Gate-Übersicht** (Befunde `G1…`). Freigabe mit `ok`, `ok außer E4, E5` oder `E5: b, Rest ok`. Ausnahmen werden danach einzeln geklärt.
+- **Weichen** (Widerspruch zu früheren Entscheidungen, Umfangsbefund, Core-Invariante mit gleichwertigen Alternativen, `blocked`-Frage, unvollständiger Eingang) werden weiterhin einzeln und vor dem Stapel gefragt. Kriterien in `references/heuristics.md`.
+- **⚑** kennzeichnet Positionen ohne Grundlage in den Artefakten (Annahme, `Q`). Eindeutig Abgeleitetes steht nur als Zeile "Übernommen".
+- **3 statt 4 Runden:** Eingang und Umfang sowie Detaillieren sind zur Runde Entscheidungsvorlage zusammengelegt. Zusammenfassung und erste Weiche bzw. Vorlage kommen in einer Nachricht, Rundenstarts brauchen keine eigene Bestätigung, die Stapelfreigabe ist die Rundenfreigabe.
+- Regel "eine Frage pro Nachricht" wird für diesen Skill zu "eine Freigabe pro Nachricht". Neue Steuerkommandos `ok außer …`, `<SC> zeigen`, `einzeln` (Rückfallebene).
+- **Je Session bis zu drei Stufen**, wenn die Session nach dem Gate noch leicht ist. Die Stufe aus dem Einstiegssatz gilt ohne Rückfrage.
+- Vorlagen für die drei Nachrichtentypen, Zustand erweitert (`vorlage`, `gate_befunde`, `session_stufen`, `aktuelle_frage.art`), Entwurf in `_state/entwurf-<stufe>.md` (im Beispielprojekt schon so praktiziert).
+- Übrige Skills unverändert, sie bleiben bei Einzelfragen. Übertragung nach Erfahrung mit diesem Skill.
+
+**Migrationshinweis:** Keine Migration nötig. Freigegebene Stories bleiben gültig. Läuft in einem Projekt gerade eine Stufe nach v0.6.0, entspricht alte Runde 1 oder 2 der neuen Runde 1, alte Runde 3 der Runde 2 und alte Runde 4 der Runde 3. `runde` in `_state/feature-story.yaml` beim Fortsetzen entsprechend lesen.
+
 ## 0.6.0 – 2026-11-29
 
 - **Neuer Skill `feature-story`** (Spezifikationsabschnitt, früher Schritt 8) mit 4 Runden je Ausbaustufe: Eingang und Umfang (Lückeninventur, Datenmodell der Stufe wird übernommen), Detaillieren (Ziel, Domänenmodell-Ausschnitt, Regeln und Invarianten, Schnittstellen, UX-Hinweise, Out of Scope), Szenarien (Gherkin je Command, Policy, Read Model und Schnittstelle, Sorgfalt nach Subdomänen-Art, Abdeckungsmatrix), Gate und Freigabe (selbsttragende Story, DoD).

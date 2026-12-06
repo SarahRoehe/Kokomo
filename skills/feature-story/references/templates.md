@@ -2,6 +2,69 @@
 
 Alle Dateien liegen unter `knowledge/`. Die Beispiele sind neutral und gehören zu keinem Projekt.
 
+## Dialogvorlagen (Stapelfreigabe)
+
+Drei Nachrichtentypen tragen die Freigaben einer Stufe. Spalten kurz halten, damit die Tabelle im Terminal lesbar bleibt.
+
+### Entscheidungsvorlage (Runde 1)
+
+```markdown
+F-004.1 · Runde 1 · Entscheidungsvorlage, 6 Positionen (2 ⚑)
+
+| # | Thema | Vorschlag | Grund | ⚑ |
+|---|---|---|---|---|
+| E1 | Zugang | nur Disponent, nur Aufträge seines Standorts | wie F-001.1 (INV-004) | |
+| E2 | Woche | genau eine Kalenderwoche je Plan | RULE-010 | |
+| E3 | Ohne Lieferadresse | Auftrag übersprungen, Hinweis am Auftrag | RULE-011 offen | ⚑ |
+| E4 | Leerer Plan | Wochenplan mit Hinweis "keine Lieferungen" | wie RM-002 | |
+| E5 | Ausfall IF-003 | a) kein Plan, Hinweis · b) Plan aus letztem Stand | nicht geregelt | ⚑ |
+| E6 | Out of Scope | Verschieben (F-004.2), Neuberechnung (F-004.3) | Feature-Datei | |
+
+Übernommen: DEF-003, DEF-007, CM-001 (Customer/Supplier), Code-Namen aus TERM-012, TERM-013
+Modell: CMD-010 · EV-020 · RM-005 · AGG-003 · IF-003
+
+Freigeben? `ok` · `ok außer E3` · `E5: b, Rest ok`
+```
+
+### Szenarienkatalog (Runde 2)
+
+```markdown
+F-004.1 · Runde 2 · Szenarienkatalog, 8 Szenarien (Core)
+
+| SC | Titel | Einheit | prüft | Art | ⚑ |
+|---|---|---|---|---|---|
+| 01 | Wochenplan enthält alle offenen Aufträge | CMD-010 | RULE-010 | Erfolg | |
+| 02 | Auftrag ohne Lieferadresse wird übersprungen | CMD-010 | RULE-011 | Verletzung | ⚑ |
+| 03 | Plan für zweite Woche wird abgelehnt | CMD-010 | RULE-010 | Verletzung | |
+| 04 | Disponent anderen Standorts sieht keine Aufträge | CMD-010 | INV-004 | Berechtigung | |
+| 05 | Wochenplan zeigt Lieferungen je Tag | RM-005 | | Erfolg | |
+| 06 | Leerer Wochenplan mit Hinweis | RM-005 | | leer | |
+| 07 | Bestellwesen nicht erreichbar, kein Plan | IF-003 | | Fehler | ⚑ |
+| 08 | Aufträge werden aus dem Bestellwesen gelesen | IF-003 | | Erfolg | |
+
+Abdeckung: alle Commands, Invarianten, Read Models und Schnittstellen abgedeckt · ergänzt: SC-03 (RULE-010 Verletzung)
+
+Freigeben? `ok` · `ok außer SC-07` · `SC-02 zeigen`
+```
+
+### Gate-Übersicht (Runde 3)
+
+```markdown
+F-004.1 · Runde 3 · Gate
+
+Story: 8 Szenarien, 3 Regeln (1 neu: INV-031), 2 Annahmen gebündelt in Q-034, Sprachprüfung ok (1 Korrektur)
+Gate: Abdeckung vollständig · selbsttragend bis auf G1 · keine blocked-Frage
+
+| # | Befund | Vorschlag | ⚑ |
+|---|---|---|---|
+| G1 | Hinweistext bei fehlender Lieferadresse fehlt | "Lieferadresse fehlt bei Auftrag <Nr>" | ⚑ |
+| G2 | SC-05 braucht Beispieldaten für zwei Tage | Montag zwei, Mittwoch eine Lieferung | |
+
+Story freigeben (approved)? `ok` · `ok außer G1` · `Story zeigen`
+```
+
+Ohne Befunde entfällt die Tabelle, und die Gate-Übersicht schließt direkt mit der Freigabefrage.
+
 ## features/F-<nr>-<kurzname>/F-<nr>.<n>-<stufenname>.md
 
 Eine Datei je Ausbaustufe, im Ordner des Features. Die Story ist führend für Details und Szenarien der Stufe. Umfang, Release, Reihenfolge und Abhängigkeiten stehen in der Feature-Datei und werden hier nicht verändert.
@@ -163,32 +226,38 @@ Wie in den Vorschritten. In `Betrifft` stehen `F-xxx.n`, `SC`-IDs, ggf. `RULE`. 
 ```yaml
 modus: neu                   # neu | aenderung
 aktuelle_stufe: F-004.1
-runde: 3
+runde: 2                     # 1 Entscheidungsvorlage | 2 Szenarienkatalog | 3 Gate
+session_stufen: [F-004.1]    # in dieser Session bearbeitete Stufen (höchstens drei)
 stufen:
-  F-004.1: {status: in_arbeit, runde: 3}
+  F-004.1: {status: in_arbeit, runde: 2}
   F-004.2: {status: offen}
-aktuelle_frage:
-  thema: "Szenarien CMD-011"
-  anlass: [CMD-011, RULE-012]
-  nachfragen_gestellt: 0     # höchstens 2 je Thema
-frageschlange:               # intern, nach Wirkung sortiert, nicht dem RE zeigen
-  - {thema: "Szenarien RM-005", anlass: [RM-005]}
-  - {thema: "Szenarien IF-003", anlass: [IF-003]}
-luecken:                     # Ergebnis Lückeninventur und Entscheidungen
+aktuelle_frage:              # offene Weiche, Ausnahme oder Stapel
+  art: ausnahme              # weiche | ausnahme | stapel
+  thema: "SC-07 Ausfall Bestellwesen"
+  anlass: [IF-003, SC-004.1-07]
+  nachfragen_gestellt: 0     # höchstens 2 je Weiche oder Ausnahme
+frageschlange:               # intern, nicht dem RE zeigen
+  weichen: []
+  ausnahmen: [SC-004.1-07]   # vom RE mit "außer" herausgegriffen, noch offen
+vorlage:                     # Entscheidungsvorlage der Stufe (E-Nummern gelten nur in der Stufe)
+  - {nr: E3, thema: "Ohne Lieferadresse", vorschlag: "übersprungen, Hinweis", flag: true, status: angenommen, q: Q-034}
+  - {nr: E5, thema: "Ausfall IF-003", vorschlag: "a) kein Plan, Hinweis", flag: true, status: geaendert, ergebnis: "b) Plan aus letztem Stand", q: Q-034}
+luecken:                     # Ergebnis Lückeninventur und Entscheidungen (aus Vorlage und Weichen)
   - {luecke: "Regel für Auftrag ohne Lieferadresse", entscheidung: "übersprungen, Hinweis", q: Q-034, confidence: assumed}
-szenarien:                   # Entwurf (nach Freigabe in die Story-Datei)
-  - {id: SC-004.1-01, ziel: [CMD-010, RULE-010], status: reviewed}
-  - {id: SC-004.1-02, ziel: [CMD-010, RULE-011], status: draft, assumed: true}
+szenarien:                   # Katalog (Gherkin steht nach Runde 3 im Entwurf)
+  - {id: SC-004.1-01, titel: "Wochenplan enthält alle offenen Aufträge", ziel: [CMD-010, RULE-010], art: erfolg, status: angenommen}
+  - {id: SC-004.1-07, titel: "Bestellwesen nicht erreichbar, kein Plan", ziel: [IF-003], art: fehler, assumed: true, status: ausnahme}
+gate_befunde: []             # G-Nummern der Gate-Übersicht mit Status
 abdeckung_luecken: []        # Commands, Policies, Invarianten ohne Szenario
 befunde_feature_map: []      # z. B. {stufe: F-004.1, befund: "trägt zwei Nutzen", status: gemeldet}
 offene_fragen: [Q-034]
 entscheidungen:
   - datum: 2026-11-30
     runde: 1
-    entscheidung: "Aufträge ohne Lieferadresse werden übersprungen"
+    entscheidung: "Aufträge ohne Lieferadresse werden übersprungen (E3, Stapel angenommen)"
     bezug: [F-004.1, RULE-011]
 sprachpruefungen:            # jede Prüfung, auch ohne Befund
-  - {datum: 2026-11-30, stufe: F-004.1, runde: 2, dateien: [Entwurf], korrekturen: 0, fragen: 0, ergebnis: ok}
+  - {datum: 2026-11-30, stufe: F-004.1, runde: 1, dateien: [_state/entwurf-F-004.1.md], korrekturen: 0, fragen: 0, ergebnis: ok}
 uebergabe:                   # trägt die Wiederaufnahme in einer neuen Session allein
   naechste_stufe: F-004.2
   einstiegssatz: "Starte feature-story für F-004.2."
