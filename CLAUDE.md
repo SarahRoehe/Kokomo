@@ -35,11 +35,12 @@ Skills bringen alles mit, was sie zur Laufzeit brauchen (`references/` im eigene
 
 ## Versionskontrolle
 
-- **Zwei eigene lokale Git-Repos, ohne Remote:** `workflow/` und `projects/<name>/` (je ein `git init`). Beide liegen zusätzlich im (leeren) Home-Repo `C:\Users\roehe`, das sie ignoriert. Ein Remote kann später mit `git remote add` + `git push` ergänzt werden.
+- **Zwei Arten von Git-Repos:** `workflow/` hat seit 2026-12-18 einen Remote (`origin` = https://github.com/SarahRoehe/Kokomo, Branch `main`), damit Kollegen mitarbeiten können. `projects/<name>/` bleiben **lokal ohne Remote**, weil sie Kundendaten enthalten. Ein Projekt-Remote nur auf ausdrückliche Entscheidung des RE. Beide liegen zusätzlich im (leeren) Home-Repo `C:\Users\roehe`, das sie ignoriert.
+- **Zusammenarbeit im Workflow-Repo:** Änderungen über Feature-Branches und Pull Requests, kein direktes Arbeiten auf `main`. Wer `VERSION` erhöht, setzt auch den Tag und pusht ihn (`git push --tags`). Einrichtung für Kollegen: `README.md`.
 - **Workflow-Repo:** Ein Commit pro sinnvoller Änderung. Zu jeder Version in `VERSION` ein Git-Tag (`v0.1.0`), damit ein Projektlauf mit dem damaligen Workflow-Stand nachvollziehbar bleibt.
 - **Projekt-Repo:** Ein Commit nach jeder vom RE freigegebenen Runde (Knowledge DB als Markdown ist als Diff lesbar). Projekt-Repos ignorieren `.claude/` (Junction und `settings.json` sind maschinenspezifisch und werden von `new-project.ps1` erzeugt).
 - **Commit-Format:** Conventional Commits ohne Beads-ID, solange Beads nicht initialisiert ist (z. B. `docs: Runde 2 Akteure freigegeben`).
-- **Risiko:** `.git`-Ordner in OneDrive können beim Synchronisieren Probleme machen (nicht getestet). Ein Remote-Push sollte bald folgen.
+- **Risiko:** `.git`-Ordner in OneDrive können beim Synchronisieren Probleme machen (nicht getestet). Das Workflow-Repo ist inzwischen auf GitHub gesichert. Kollegen klonen außerhalb von OneDrive. Die Projekt-Repos sind weiterhin nur lokal und damit nicht gesichert.
 
 ## Rollen
 
@@ -109,7 +110,7 @@ Statt kleinteiliger User Stories entstehen **Feature Stories mit BDD-Specs**, we
 - Braucht Runde 5 (BC-Grenzen) einen Folge-Workshop mit dem Kunden?
 - Umfang der UX-Inhalte in der Feature Story
 - Eigenes Format für die Product Vision (bisher frei, Skill `vision-synthesis` offen)
-- Git-Remote und Beads-Initialisierung (bewusst zurückgestellt; Repos sind lokal ohne Remote)
+- Beads-Initialisierung (bewusst zurückgestellt). Remote: Workflow-Repo auf GitHub (erledigt), Projekt-Repos bleiben lokal. Offen: Sicherung der Projekt-Repos
 
 ## Stand der Umsetzung
 
